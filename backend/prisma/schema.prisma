@@ -1,0 +1,65 @@
+generator client {
+  provider               = "prisma-client"
+  output                 = "../generated/prisma"
+  moduleFormat           = "esm"
+  generatedFileExtension = "mts"
+  importFileExtension    = "mts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ChallengeCategory {
+  Fill
+  Groove
+}
+
+enum ChallengeDifficulty {
+  Beginner
+  Intermediate
+  Advanced
+}
+
+model User {
+  id               String            @id @default(uuid()) @db.Uuid
+  name             String            @db.VarChar(80)
+  email            String            @unique @db.VarChar(254)
+  passwordHash     String            @db.VarChar(60)
+  createdAt        DateTime          @default(now()) @db.Timestamptz(3)
+  challenges       Challenge[]
+  dailyAssignments DailyAssignment[]
+}
+
+model Challenge {
+  id               String              @id @default(uuid()) @db.Uuid
+  ownerId          String              @db.Uuid
+  title            String              @db.VarChar(70)
+  description      String              @db.VarChar(600)
+  category         ChallengeCategory
+  difficulty       ChallengeDifficulty
+  kitPieces        String[]
+  restrictions     String              @db.VarChar(300)
+  bpm              Int
+  timeSignature    String              @db.VarChar(3)
+  minutes          Int
+  createdAt        DateTime            @default(now()) @db.Timestamptz(3)
+  completedAt      DateTime?           @db.Timestamptz(3)
+  isCustom         Boolean             @default(true)
+  owner            User                @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  dailyAssignments DailyAssignment[]
+
+  @@unique([id, ownerId])
+  @@index([ownerId, createdAt])
+}
+
+model DailyAssignment {
+  userId      String    @db.Uuid
+  date        String    @db.VarChar(10)
+  challengeId String    @db.Uuid
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  challenge   Challenge @relation(fields: [challengeId, userId], references: [id, ownerId], onDelete: Cascade)
+
+  @@id([userId, date])
+  @@index([challengeId, userId])
+}
