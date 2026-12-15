@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import { authRoutes } from "./auth.js";
+import { challengeRoutes } from "./challenges.js";
 import { ApiError, errorHandler, parseInput } from "./errors.js";
 import { emptyQuerySchema } from "./schemas.js";
 
@@ -27,6 +28,7 @@ export function createApp({ prisma, config, logger = console }) {
     response.json({ data: { status: "ok" } });
   });
   app.use("/api/auth", authRoutes(prisma, config));
+  app.use("/api/challenges", challengeRoutes(prisma, config));
   app.use((request, response, next) => next(new ApiError(404, "NOT_FOUND", "Endpoint not found.")));
   app.use(errorHandler(logger));
   return app;
