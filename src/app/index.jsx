@@ -3,9 +3,12 @@ import { StyleSheet, Text, View } from "react-native";
 import AppButton from "../components/AppButton";
 import AppScreen from "../components/AppScreen";
 import Brand from "../components/Brand";
+import FeedbackBanner from "../components/FeedbackBanner";
 import { colors } from "../constants/theme";
+import { useApp } from "../context/AppContext";
 
 export default function WelcomeScreen() {
+    const { operationError, clearOperationError } = useApp();
     return (
         <AppScreen centered>
             <View style={styles.brand}>
@@ -27,8 +30,12 @@ export default function WelcomeScreen() {
                     Save your own exercises. Edit them or return to a completed challenge.
                 </Text>
             </View>
-            <AppButton text="Start practising" onPress={() => router.push("/login")} />
-            <Text style={styles.storage}>Your saved practice stays on this device.</Text>
+            {!!operationError && <FeedbackBanner message={operationError} onDismiss={clearOperationError} />}
+            <View style={styles.actions}>
+                <AppButton text="Sign in" onPress={() => router.push("/login")} />
+                <AppButton text="Create account" variant="secondary" onPress={() => router.push("/register")} />
+            </View>
+            <Text style={styles.storage}>Your challenges and progress are saved to your account.</Text>
         </AppScreen>
     );
 }
@@ -47,6 +54,7 @@ const styles = StyleSheet.create({
     title: { fontSize: 17, fontWeight: "600", color: colors.text, marginBottom: 6 },
     secondTitle: { marginTop: 20 },
     body: { fontSize: 15, lineHeight: 23, color: colors.muted },
+    actions: { gap: 12 },
     storage: {
         fontSize: 13,
         lineHeight: 20,

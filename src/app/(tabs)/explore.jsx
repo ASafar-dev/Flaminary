@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 
 import AppButton from "../../components/AppButton";
 import AppScreen from "../../components/AppScreen";
@@ -13,7 +13,10 @@ import { colors } from "../../constants/theme";
 import { useApp } from "../../context/AppContext.jsx";
 
 export default function ExploreScreen() {
-    const { challenges, operationError, clearOperationError } = useApp();
+    const {
+        challenges, isLoading, loadError, isSaving,
+        operationError, clearOperationError, retryLoad,
+    } = useApp();
     const [search, setSearch] = useState("");
     const [category, setCategory] = useState("All");
     const [status, setStatus] = useState("All");
@@ -58,8 +61,14 @@ export default function ExploreScreen() {
                     Challenges
                 </Text>
                 <View style={styles.addAction}>
-                    <AppButton text="Add" onPress={() => router.push("/editor")} />
+                    <AppButton text="Add" onPress={() => router.push("/editor")}
+                        disabled={isLoading || isSaving} />
                 </View>
+            </View>
+            <View style={styles.refreshAction}>
+                <AppButton text="Refresh challenges" variant="secondary"
+                    accessibilityLabel="Refresh challenges" onPress={retryLoad}
+                    disabled={isLoading || isSaving} />
             </View>
             {!!operationError && (
                 <FeedbackBanner
@@ -69,7 +78,14 @@ export default function ExploreScreen() {
                 />
             )}
 
-            {challenges.length > 0 ? (
+            {isLoading ? (
+                <View style={styles.loading}>
+                    <ActivityIndicator color={colors.primary} size="large" />
+                    <Text style={styles.loadingText}>Loading challenges...</Text>
+                </View>
+            ) : loadError ? (
+                <EmptyState title="Challenges did not load" message={loadError} />
+            ) : challenges.length > 0 ? (
                 <>
                     <AppTextInput
                         label="Search challenges"
@@ -170,4 +186,7 @@ const styles = StyleSheet.create({
     resultCount: { color: colors.muted, fontSize: 14, flex: 1 },
     clearAction: { minHeight: 44, justifyContent: "center", paddingLeft: 8 },
     clearText: { color: colors.primary, fontSize: 14, fontWeight: "600" },
+    refreshAction: { marginBottom: 20 },
+    loading: { alignItems: "center", gap: 16, paddingVertical: 36 },
+    loadingText: { color: colors.muted, fontSize: 16 },
 });

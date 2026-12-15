@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 import AppButton from "../../components/AppButton";
 import AppScreen from "../../components/AppScreen";
 import BackBar from "../../components/BackBar";
@@ -13,17 +13,71 @@ import { KIT_PIECES } from "../../data/constants";
 
 export default function ChallengeDetailsScreen() {
     const { id, saved } = useLocalSearchParams();
+    const { user } = useApp();
+    const challengeId = typeof id === "string" ? id : "";
+
+    return (
+        <ChallengeDetails
+            key={`${user?.id || "signed-out"}:${challengeId}`}
+            challengeId={challengeId}
+            saved={saved}
+        />
+    );
+}
+
+function ChallengeDetails({ challengeId, saved }) {
     const {
         challenges,
+        user,
+        signedIn,
+        isBootstrapping,
+        fetchChallenge,
         toggleCompletion,
         deleteChallenge,
         isSaving,
         operationError,
         clearOperationError,
     } = useApp();
-    const challenge = challenges.find((item) => item.id === id);
+    const challenge = challenges.find((item) => item.id === challengeId);
+    const [loadState, setLoadState] = useState({ status: "loading", error: "" });
+    const [loadAttempt, setLoadAttempt] = useState(0);
     const [confirmDelete, setConfirmDelete] = useState(false);
     const [message, setMessage] = useState("");
+    const [actionError, setActionError] = useState("");
+
+    useEffect(() => {
+        if (!signedIn || isBootstrapping || !challengeId) return;
+        let active = true;
+
+        fetchChallenge(challengeId)
+            .then((result) => {
+                if (!active) return;
+                setLoadState(
+                    result.success && result.challenge
+                        ? { status: "ready", error: "" }
+                        : {
+                              status: result.status === 404 ? "not-found" : "error",
+                              error: result.error || "I could not load this challenge. Try again.",
+                          },
+                );
+            })
+            .catch(() => {
+                if (active)
+                    setLoadState({
+                        status: "error",
+                        error: "I could not load this challenge. Check the connection and try again.",
+                    });
+            });
+
+        return () => {
+            active = false;
+        };
+    }, [challengeId, user?.id, signedIn, isBootstrapping, fetchChallenge, loadAttempt]);
+
+    function retryChallenge() {
+        setLoadState({ status: "loading", error: "" });
+        setLoadAttempt((current) => current + 1);
+    }
 
     function goBack() {
         if (router.canGoBack()) router.back();
@@ -32,6 +86,8 @@ export default function ChallengeDetailsScreen() {
     async function handleCompletion() {
         const wasCompleted = !!challenge.completedAt;
         setMessage("");
+        setActionError("");
+        clearOperationError();
         const result = await toggleCompletion(challenge.id);
         if (result.success)
             setMessage(
@@ -39,24 +95,56 @@ export default function ChallengeDetailsScreen() {
                     ? "I marked this challenge as unfinished."
                     : "I recorded this challenge as complete.",
             );
+        else setActionError(result.error || "I could not update completion. Try again.");
     }
     async function handleDelete() {
+        setActionError("");
         const result = await deleteChallenge(challenge.id);
         if (result.success) {
             setConfirmDelete(false);
             goBack();
-        }
+        } else setActionError(result.error || "I could not delete this challenge. Try again.");
     }
-    if (!challenge) {
+    if (isBootstrapping || !signedIn || (challengeId && loadState.status === "loading")) {
+        return (
+            <AppScreen>
+                <BackBar onBack={goBack} />
+                <View style={styles.loading}>
+                    <ActivityIndicator color={colors.primary} />
+                    <Text accessibilityLiveRegion="polite" style={styles.loadingText}>
+                        {isBootstrapping || !signedIn ? "Checking my account..." : "Loading challenge..."}
+                    </Text>
+                </View>
+            </AppScreen>
+        );
+    }
+    if (loadState.status === "error") {
+        return (
+            <AppScreen>
+                <BackBar onBack={goBack} />
+                <EmptyState
+                    title="I could not load this challenge"
+                    message={loadState.error}
+                    actionText="Try again"
+                    onAction={retryChallenge}
+                    icon="alert-circle-outline"
+                />
+            </AppScreen>
+        );
+    }
+    if (!challengeId || loadState.status === "not-found" || !challenge) {
         return (
             <AppScreen>
                 <BackBar onBack={goBack} />
                 <EmptyState
                     title="Challenge not found"
-                    message="This challenge is no longer in your saved list."
+                    message="This challenge is not available in my account."
                     actionText="Open challenges"
                     onAction={() => router.replace("/explore")}
                 />
+                {!!challengeId && (
+                    <AppButton text="Try again" variant="ghost" onPress={retryChallenge} />
+                )}
             </AppScreen>
         );
     }
@@ -122,11 +210,14 @@ export default function ChallengeDetailsScreen() {
             {!!message && (
                 <FeedbackBanner message={message} type="success" onDismiss={() => setMessage("")} />
             )}
-            {!!operationError && (
+            {!!(actionError || operationError) && (
                 <FeedbackBanner
-                    message={operationError}
+                    message={actionError || operationError}
                     type="error"
-                    onDismiss={clearOperationError}
+                    onDismiss={() => {
+                        setActionError("");
+                        clearOperationError();
+                    }}
                 />
             )}
             <View style={styles.actions}>
@@ -149,6 +240,7 @@ export default function ChallengeDetailsScreen() {
                     disabled={isSaving}
                     onPress={() => {
                         clearOperationError();
+                        setActionError("");
                         setConfirmDelete(true);
                     }}
                 />
@@ -161,12 +253,14 @@ export default function ChallengeDetailsScreen() {
                 onConfirm={handleDelete}
                 onCancel={() => setConfirmDelete(false)}
                 loading={isSaving}
-                error={operationError}
+                error={actionError || operationError}
             />
         </AppScreen>
     );
 }
 const styles = StyleSheet.create({
+    loading: { alignItems: "center", paddingVertical: 40, gap: 12 },
+    loadingText: { fontSize: 16, lineHeight: 24, color: colors.muted },
     heading: {
         fontSize: 26,
         lineHeight: 33,
