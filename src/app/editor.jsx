@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from "expo-router";
-import { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
 import AppButton from "../components/AppButton";
 import AppScreen from "../components/AppScreen";
 import AppTextInput from "../components/AppTextInput";
@@ -28,19 +28,76 @@ function initialValues(challenge) {
 }
 export default function ChallengeEditorScreen() {
     const { id } = useLocalSearchParams();
+    const { user } = useApp();
+    const challengeId = typeof id === "string" ? id : "";
+    const editing = id !== undefined;
+
+    // A different account or item starts a fresh form. Collection updates keep the draft.
+    return (
+        <ChallengeEditorForm
+            key={`${user?.id || "signed-out"}:${editing ? challengeId || "missing" : "new"}`}
+            challengeId={challengeId}
+            editing={editing}
+        />
+    );
+}
+
+function ChallengeEditorForm({ challengeId, editing }) {
     const {
-        challenges,
+        user,
+        signedIn,
+        isBootstrapping,
+        fetchChallenge,
         createChallenge,
         updateChallenge,
         isSaving,
         operationError,
         clearOperationError,
     } = useApp();
-    const existingChallenge = challenges.find((item) => item.id === id);
-    const [values, setValues] = useState(() => initialValues(existingChallenge));
+    const [values, setValues] = useState(() => initialValues());
     const [errors, setErrors] = useState({});
     const [submitted, setSubmitted] = useState(false);
-    const editing = !!id;
+    const [submitError, setSubmitError] = useState("");
+    const [loadState, setLoadState] = useState({
+        status: editing ? "loading" : "ready",
+        error: "",
+    });
+    const [loadAttempt, setLoadAttempt] = useState(0);
+
+    useEffect(() => {
+        if (!editing || !challengeId || !signedIn || isBootstrapping) return;
+        let active = true;
+
+        fetchChallenge(challengeId)
+            .then((result) => {
+                if (!active) return;
+                if (result.success && result.challenge) {
+                    setValues(initialValues(result.challenge));
+                    setLoadState({ status: "ready", error: "" });
+                } else {
+                    setLoadState({
+                        status: result.status === 404 ? "not-found" : "error",
+                        error: result.error || "I could not load this challenge. Try again.",
+                    });
+                }
+            })
+            .catch(() => {
+                if (active)
+                    setLoadState({
+                        status: "error",
+                        error: "I could not load this challenge. Check the connection and try again.",
+                    });
+            });
+
+        return () => {
+            active = false;
+        };
+    }, [editing, challengeId, user?.id, signedIn, isBootstrapping, fetchChallenge, loadAttempt]);
+
+    function retryChallenge() {
+        setLoadState({ status: "loading", error: "" });
+        setLoadAttempt((current) => current + 1);
+    }
 
     function setField(field, value) {
         setValues((current) => ({ ...current, [field]: value }));
@@ -61,6 +118,7 @@ export default function ChallengeEditorScreen() {
     }
     async function handleSave() {
         setSubmitted(true);
+        setSubmitError("");
         clearOperationError();
         const result = challengeSchema.safeParse({
             ...values,
@@ -73,25 +131,58 @@ export default function ChallengeEditorScreen() {
         }
         setErrors({});
         const saved = editing
-            ? await updateChallenge(id, result.data)
+            ? await updateChallenge(challengeId, result.data)
             : await createChallenge(result.data);
         if (saved.success)
             router.dismissTo({
                 pathname: "/challenge/[id]",
                 params: { id: saved.id, saved: editing ? "updated" : "created" },
             });
-        else if (saved.errors) setErrors(saved.errors);
+        else {
+            if (saved.errors) setErrors(saved.errors);
+            setSubmitError(saved.error || "I could not save this challenge. Try again.");
+        }
     }
-    if (editing && !existingChallenge) {
+    if (isBootstrapping || !signedIn || (editing && challengeId && loadState.status === "loading")) {
+        return (
+            <AppScreen>
+                <BackBar onBack={goBack} />
+                <View style={styles.loading}>
+                    <ActivityIndicator color={colors.primary} />
+                    <Text accessibilityLiveRegion="polite" style={styles.loadingText}>
+                        {isBootstrapping || !signedIn ? "Checking my account..." : "Loading challenge..."}
+                    </Text>
+                </View>
+            </AppScreen>
+        );
+    }
+    if (editing && loadState.status === "error") {
+        return (
+            <AppScreen>
+                <BackBar onBack={goBack} />
+                <EmptyState
+                    title="I could not load this challenge"
+                    message={loadState.error}
+                    actionText="Try again"
+                    onAction={retryChallenge}
+                    icon="alert-circle-outline"
+                />
+            </AppScreen>
+        );
+    }
+    if (editing && (!challengeId || loadState.status === "not-found")) {
         return (
             <AppScreen>
                 <BackBar onBack={goBack} />
                 <EmptyState
                     title="Challenge not found"
-                    message="This challenge is no longer in your saved list."
+                    message="This challenge is not available in my account."
                     actionText="Open challenges"
                     onAction={() => router.replace("/explore")}
                 />
+                {!!challengeId && (
+                    <AppButton text="Try again" variant="ghost" onPress={retryChallenge} />
+                )}
             </AppScreen>
         );
     }
@@ -202,11 +293,14 @@ export default function ChallengeEditorScreen() {
                     onChange={(value) => setField("timeSignature", value)}
                 />
                 <FieldError error={errors.timeSignature} />
-                {!!operationError && (
+                {!!(submitError || operationError) && (
                     <FeedbackBanner
-                        message={operationError}
+                        message={submitError || operationError}
                         type="error"
-                        onDismiss={clearOperationError}
+                        onDismiss={() => {
+                            setSubmitError("");
+                            clearOperationError();
+                        }}
                     />
                 )}
                 <View style={styles.actions}>
@@ -237,6 +331,8 @@ function FieldError({ error }) {
     ) : null;
 }
 const styles = StyleSheet.create({
+    loading: { alignItems: "center", paddingVertical: 40, gap: 12 },
+    loadingText: { fontSize: 16, lineHeight: 24, color: colors.muted },
     heading: {
         fontSize: 26,
         lineHeight: 33,

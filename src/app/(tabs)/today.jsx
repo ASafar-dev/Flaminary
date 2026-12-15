@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
 
 import AppButton from "../../components/AppButton";
 import AppScreen from "../../components/AppScreen";
@@ -10,8 +10,10 @@ import { useApp } from "../../context/AppContext.jsx";
 import { KIT_PIECES } from "../../data/constants.js";
 
 export default function TodayScreen() {
-    const { todayChallenge, todayKey, challenges, operationError, clearOperationError, retryLoad } =
-        useApp();
+    const {
+        todayChallenge, todayKey, challenges, isLoading, loadError,
+        operationError, clearOperationError, retryLoad,
+    } = useApp();
     const date = todayKey ? new Date(`${todayKey}T12:00:00`) : new Date();
     const dateLabel = date.toLocaleDateString("en-US", {
         weekday: "long",
@@ -45,7 +47,15 @@ export default function TodayScreen() {
                 />
             )}
 
-            {todayChallenge ? (
+            {isLoading ? (
+                <View style={styles.loading}>
+                    <ActivityIndicator color={colors.primary} size="large" />
+                    <Text style={styles.loadingText}>Loading challenges...</Text>
+                </View>
+            ) : loadError ? (
+                <EmptyState title="Challenges did not load" message={loadError}
+                    actionText="Try again" onAction={retryLoad} />
+            ) : todayChallenge ? (
                 <>
                     <View style={styles.card}>
                         <Text style={styles.category}>
@@ -108,4 +118,6 @@ const styles = StyleSheet.create({
     body: { color: colors.text, fontSize: 16, lineHeight: 25, marginBottom: 14 },
     details: { borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 16, marginTop: 2 },
     completed: { color: colors.success, fontSize: 16, fontWeight: "600" },
+    loading: { alignItems: "center", gap: 16, paddingVertical: 36 },
+    loadingText: { color: colors.muted, fontSize: 16 },
 });

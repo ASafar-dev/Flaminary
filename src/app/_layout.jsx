@@ -5,34 +5,18 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import AppScreen from "../components/AppScreen";
 import Brand from "../components/Brand";
-import EmptyState from "../components/EmptyState";
 import { colors } from "../constants/theme";
 import { AppProvider, useApp } from "../context/AppContext";
 
 function Navigation() {
-    const { signedIn, isLoading, loadError, retryLoad } = useApp();
+    const { signedIn, isBootstrapping } = useApp();
 
-    if (isLoading) {
+    if (isBootstrapping) {
         return (
             <AppScreen centered>
                 <Brand />
                 <ActivityIndicator color={colors.primary} size="large" style={styles.loader} />
-                <Text style={styles.loadingText}>Loading my challenges...</Text>
-            </AppScreen>
-        );
-    }
-
-    if (loadError) {
-        return (
-            <AppScreen centered>
-                <Brand />
-                <EmptyState
-                    icon="cloud-offline-outline"
-                    title="My saved challenges did not load."
-                    message={loadError}
-                    actionText="Try loading again"
-                    onAction={retryLoad}
-                />
+                <Text style={styles.loadingText}>Restoring your account...</Text>
             </AppScreen>
         );
     }
@@ -42,6 +26,7 @@ function Navigation() {
             <Stack.Protected guard={!signedIn}>
                 <Stack.Screen name="index" />
                 <Stack.Screen name="login" />
+                <Stack.Screen name="register" />
             </Stack.Protected>
             <Stack.Protected guard={signedIn}>
                 <Stack.Screen name="(tabs)" />

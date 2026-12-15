@@ -14,5 +14,3 @@ export const KIT_PIECES = [
     { id: "crash", label: "Crash" },
 ];
 
-export const MOCK_EMAIL = "student@example.com";
-export const MOCK_PASSWORD = "password2026";

@@ -13,6 +13,7 @@
     "allowJs": true,
     "checkJs": false
   },
+  "exclude": ["node_modules", "backend", "dist"],
   "include": [
     "src/**/*.js",
     "src/**/*.jsx",

@@ -6,9 +6,27 @@ import {
     TIME_SIGNATURES,
 } from "../data/constants.js";
 
+function passwordByteLength(value) {
+    let bytes = 0;
+    for (const character of value) {
+        const point = character.codePointAt(0);
+        bytes += point <= 0x7f ? 1 : point <= 0x7ff ? 2 : point <= 0xffff ? 3 : 4;
+    }
+    return bytes;
+}
+
+const passwordSchema = z.string().min(8, "Use at least 8 characters for the password.").refine(
+    (password) => passwordByteLength(password) <= 72,
+    "Keep the password to 72 UTF-8 bytes or fewer.",
+);
+
 export const loginSchema = z.object({
-    email: z.string().trim().toLowerCase().pipe(z.email("Enter a valid email address.")),
-    password: z.string().min(6, "Use at least 6 characters for the password."),
+    email: z.string().trim().toLowerCase().max(254, "Keep the email address within 254 characters.").pipe(z.email("Enter a valid email address.")),
+    password: passwordSchema,
+});
+
+export const registerSchema = loginSchema.extend({
+    name: z.string().trim().min(2, "Use at least 2 characters for your name.").max(80, "Keep your name to 80 characters or fewer."),
 });
 
 export const challengeSchema = z.object({
@@ -49,41 +67,6 @@ export const challengeSchema = z.object({
         .min(5, "Practice time must be at least 5 minutes.")
         .max(45, "Practice time must be 45 minutes or less."),
 });
-
-export const storedChallengeSchema = challengeSchema.extend({
-    id: z.string().min(1),
-    bpm: z.number().int().min(40).max(240),
-    minutes: z.number().int().min(5).max(45),
-    createdAt: z.iso.datetime(),
-    completedAt: z.iso.datetime().nullable(),
-    isCustom: z.boolean(),
-});
-
-export const storeSchema = z
-    .object({
-        version: z.literal(1),
-        challenges: z.array(storedChallengeSchema),
-        dailyAssignments: z.record(z.string().regex(/^\d{4}-\d{2}-\d{2}$/), z.string().min(1)),
-    })
-    .superRefine((store, context) => {
-        const ids = new Set(store.challenges.map((challenge) => challenge.id));
-        if (ids.size !== store.challenges.length) {
-            context.addIssue({
-                code: "custom",
-                message: "Challenge IDs must be unique.",
-                path: ["challenges"],
-            });
-        }
-        for (const [date, id] of Object.entries(store.dailyAssignments)) {
-            if (!ids.has(id)) {
-                context.addIssue({
-                    code: "custom",
-                    message: "A daily challenge is missing from your saved challenges.",
-                    path: ["dailyAssignments", date],
-                });
-            }
-        }
-    });
 
 export function getFieldErrors(error) {
     const errors = {};
