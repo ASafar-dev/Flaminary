@@ -1,71 +1,51 @@
-# Code guide
+# Code guide for Project 2
 
-Flaminary uses plain JavaScript and JSX with the patterns taught in the supplied MyTasks projects. Version 1.1.1 keeps the simple interface and storage code and uses a blue and cool grey palette on Expo SDK 58. Shared color values are in `src/constants/theme.js`.
+The app keeps the class examples' JavaScript/JSX, state hooks, props, array filtering, Expo Router and Zod patterns. Project 2 replaces the mock account and local record controller with HTTP requests and PostgreSQL. Each account starts empty. No startup function inserts mock records.
 
-## Course patterns
+## Mobile files
 
-| Pattern | Use in Flaminary |
+| File | Responsibility |
 | --- | --- |
-| `useState` | Form values, errors, search, filters, saved list, and mock session |
-| `useEffect` | Load saved data once and refresh the daily date |
-| `map`, `filter`, `find` | Render cards, filter the list, update/delete items, and look up details by ID |
-| Props and callbacks | Button actions, card selection, filter changes, and delete confirmation |
-| AppScreen, AppButton, AppTextInput | Reused screen, button, and field layouts |
-| Expo Router | Entry screens, three tabs, details, and one add/edit form |
-| Zod `safeParse` | Login, challenge forms, and stored-data validation |
-| AsyncStorage and JSON | Save challenges, completion dates, and daily assignments |
+| `src/app/_layout.jsx` | Restore-session loading and protected authentication/main routes |
+| `src/app/register.jsx` | Name/email/password fields, frontend validation and registration |
+| `src/app/login.jsx` | Login form and incorrect-credentials feedback |
+| `src/app/(tabs)/today.jsx` | The account's stored daily assignment |
+| `src/app/(tabs)/explore.jsx` | Challenge collection, search, combined filters and refresh |
+| `src/app/(tabs)/progress.jsx` | Account details, completion counts and logout |
+| `src/app/challenge/[id].jsx` | GET one record, completion, edit navigation and delete confirmation |
+| `src/app/editor.jsx` | Create/edit forms, server field errors and unsaved drafts |
+| `src/context/AppContext.jsx` | Authenticated user/token, API actions and shared challenge state |
+| `src/services/api.js` | JSON requests, Bearer header, timeout and structured error handling |
+| `src/utils/session.js` | Native JWT storage in Expo SecureStore |
+| `src/utils/session.web.js` | Tab-scoped JWT storage for the web platform |
+| `src/utils/validation.js` | Frontend Zod form validation |
+| `src/constants/theme.js` | Shared blue, grey, text and feedback colors |
 
-A small Context provider shares the parent state across Router screens. Details receive an ID and find the current item in this shared list. They do not rely on copied challenge text in URL parameters.
+Screens keep input, filter and modal state locally. Context shares data needed across screens. A successful write updates the collection from the server response and refreshes the daily assignment. A rejected write keeps the previous saved state and displays an error. The API is the source of challenge IDs and completion timestamps.
 
-## Files
+Context resets records when the account changes. Session identities prevent an earlier account's requests from publishing data after logout or account switching. Data versions and per-ID read tickets prevent a delayed details request from overwriting a later edit or restoring a deleted record. Editor forms initialize once for an account/item and retain drafts during unrelated collection updates.
 
-| Path | Purpose |
+Native builds resolve `session.js`; Metro resolves `session.web.js` for the browser. Only the token is persisted. User details are checked through `/api/auth/me` on restore. Main records, completion and daily assignments are read from PostgreSQL, never from token storage.
+
+## Backend files
+
+| File | Responsibility |
 | --- | --- |
-| `src/app/_layout.jsx` | Provider, loading/retry feedback, protected routes |
-| `src/app/index.jsx`, `login.jsx` | Welcome and Sign in |
-| `src/app/(tabs)/` | Today, Challenges, and Progress tabs |
-| `src/app/challenge/[id].jsx` | Details, completion, edit link, delete confirmation |
-| `src/app/editor.jsx` | Add/Edit challenge form |
-| `src/components/` | Shared controls and layouts |
-| `src/context/AppContext.jsx` | Shared list, mock session, and actions |
-| `src/data/challenges.js` | Twelve starter exercises |
-| `src/data/constants.js` | Mock credentials and allowed choices |
-| `src/data/legacyChallengeCopy.js` | Previous built-in wording for saved-data updates |
-| `src/utils/validation.js` | Zod schemas and field errors |
-| `src/utils/storage.js` | JSON loading/saving and daily assignment |
-| `tests/data-store.test.js` | Storage and validation regression tests |
+| `backend/src/server.js` | Configuration, database connection and HTTP process |
+| `backend/src/app.js` | Express middleware, health route, auth/challenge routers and errors |
+| `backend/src/auth.js` | bcrypt registration/login and JWT verification middleware |
+| `backend/src/challenges.js` | Private challenge CRUD, completion and daily assignment routes |
+| `backend/src/schemas.js` | Strict Zod body, ID and query validation |
+| `backend/src/errors.js` | Consistent errors and generic unexpected-error responses |
+| `backend/src/db.js` | Prisma client with the PostgreSQL driver adapter |
+| `backend/src/config.js` | Environment validation without printing secret values |
+| `backend/prisma/schema.prisma` | User, Challenge and DailyAssignment models |
+| `backend/prisma/migrations/` | The committed PostgreSQL schema and constraints |
 
-Components and helpers stay outside the route directory.
+`requireAuth` verifies the JWT algorithm, issuer, audience, expiry and subject, then reads the current user. Record routes query with both the record ID and this authenticated user ID. Foreign records return 404. Body schemas reject ownership fields, so an incoming `ownerId` is not trusted. The daily-assignment composite foreign key also requires its user to own its challenge.
 
-## Loading and saving
+Prisma generates its client into ignored `backend/generated`. It is recreated by installation or `npm run api:generate`; generated files are excluded from Git and the submission ZIP.
 
-The storage key is `FLAMINARY_STORE_V1`. Its object contains a version number, challenge list, and daily assignments.
+## Sources and authorship
 
-Missing storage gets the starter list. A saved empty list stays empty. Parsed saved data passes a Zod check before use. Failed reads show a retry screen and preserve the stored value.
-
-A busy flag allows one read or save at a time. Save controls are disabled during the operation; a second overlapping action returns a message. There is no generic queued controller. A save writes the next list before replacing the shared state. A failed write leaves the last saved list visible.
-
-Version 1.1.0 updates built-in wording only when its saved text still matches the earlier default. Custom challenges, edited text, and completion records are retained.
-
-## Daily assignment and progress
-
-The date uses the device's local calendar. An assignment remains fixed during its date. The previous assignment is excluded when other challenges exist. Deleting the assigned item chooses a replacement. An empty list shows an Add action.
-
-Completion stores a date and supports undo. Counts and suggested minutes are calculated from current challenges. Removing an item also removes its completion record.
-
-## Forms and session
-
-The challenge form validates title length 3–70, description 20–600, restrictions 10–300, at least one kit piece, whole-number tempo 40–240 BPM, and practice time 5–45 minutes. Type, difficulty, and time signature use fixed options.
-
-Login validates input and checks the predefined email/password. Signed-in state is not persisted. Logout protects the main screens from direct links and Back navigation. This mock login is separate from an Expo account used to open Expo Go.
-
-## References
-
-- [Expo SDK 58](https://docs.expo.dev/versions/v58.0.0/)
-- [Expo Router navigation](https://docs.expo.dev/router/basics/navigation/)
-- [Protected routes](https://docs.expo.dev/router/advanced/protected/)
-- [Expo AsyncStorage reference](https://docs.expo.dev/versions/v58.0.0/sdk/async-storage/)
-- [AsyncStorage usage](https://react-native-async-storage.github.io/2.0/Usage/)
-- [Zod basics](https://zod.dev/basics)
-
-See [source credits](SOURCE_CREDITS.md) for the course material and AI assistance.
+The course ZIPs are references for coding patterns. This implementation contains custom AI-assisted application, API and database code. See the README's AI-use statement and [source credits](SOURCE_CREDITS.md). Git signatures verify the published commits, not independent student authorship.

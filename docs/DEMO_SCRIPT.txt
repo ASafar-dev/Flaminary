@@ -1,70 +1,77 @@
-FLAMINARY 1.1.1: MY OWN-VOICE RECORDING GUIDE
+FLAMINARY PROJECT 2: MY OWN-VOICE RECORDING GUIDE
 
-Record a new demonstration of version 1.1.1 with your own voice. Narrate live or add your voice to your new screen recording afterward. Read only the Voice paragraphs. The Actions lines are instructions.
+Record the working app, API and database with your own voice. Read only the Voice paragraphs. The Actions lines describe what to show. This is a plan for a new recording, with nine flows and about 6 minutes 50 seconds of material. The times are approximate. Aim for about 120 words per minute and pause for requests, typing and navigation.
 
-Aim for about 120 words per minute and a total length of about five minutes. The times below are approximate. Pause while you click, type or scroll. Record the voice one section at a time.
+Preparation
+1. Start PostgreSQL, the backend and the Expo app using the README. Check /api/health before recording.
+2. Use two new demonstration accounts, A and B, with different email addresses. There is no predefined mock login. Choose passwords accepted by the form: at least 8 characters and at most 72 UTF-8 bytes.
+3. Prepare the sample challenge text at the end of this guide. New accounts must start empty; create your demonstration records through the app.
+4. Prepare the HTTP checks in docs/API.md. Replace TOKEN_A and TOKEN_B locally after the corresponding account registers or signs in. Use the record created in flow 3 for CHALLENGE_ID_A, and skip the standalone POST setup in the API guide. Keep actual passwords and token values out of shared material; show HTTP statuses and error bodies for the checks.
+5. The Voice text describes the web app at phone width. If you actually record the app in Expo Go on an iPhone, replace that platform sentence with: "I am showing Flaminary in Expo Go on my iPhone." A phone recording can include a separate computer-screen section for the HTTP and schema checks. Describe only a platform you have actually used.
+6. Record your screen and narration together, or add your own microphone recording afterward. Export the finished demonstration as MP4. No generated voice is required.
 
-Before recording:
-1. Open the app at Welcome and have the demo account ready: student@example.com / password2026. These are the app's mock credentials, separate from an Expo account.
-2. Prepare the sample challenge text at the end of this guide for pasting into the form.
-3. Choose an accurate platform description. The Voice paragraphs describe the web app at phone width. If you record the app running in Expo Go on your iPhone, replace both web-platform sentences with: "I am demonstrating Flaminary in Expo Go on my iPhone." Describe only the platform you have used.
-4. Check your microphone audio. Export your finished recording as MP4, for example Flaminary-v1.1.1-my-demo.mp4.
+0:00 to 0:45. Flow 1: Register account A and show the empty account
 
-0:00 to 0:35. Welcome
-
-Actions: Show the welcome page and the blue buttons. Select Start practising to open Sign in.
-
-Voice:
-I am demonstrating Flaminary, a drum practice app based on the MyTasks class examples. It gives drummers a daily exercise and a place to save their own challenges. Each exercise lists kit pieces, restrictions, tempo, time signature and suggested practice time. I am showing the web version at phone width. My saved practice stays on this device through local storage. I select Start practising to open Sign in.
-
-0:35 to 1:10. Sign in
-
-Actions: Submit an incomplete email and a short password. Then try student@example.com with an incorrect password. Select Use demo account, then Sign in.
+Actions: Open Welcome and select Create account. Submit incomplete values to show validation. Enter a new name, email and password, then create account A. Show that Today and Challenges are empty. Open My progress to show A's name and email.
 
 Voice:
-I enter an incomplete email address and a short password, then select Sign in. The form shows field errors from Zod. An incorrect password produces a separate login error. I select Use demo account to fill student at example dot com and password two zero two six. This is a predefined mock account. Signing in opens Today.
+I am demonstrating the full-stack version of Flaminary, a drum practice app. I am showing the web app at phone width. I register account A and first check the field validation. A valid registration creates a user through the API and signs me in. The server hashes my password with bcrypt. PostgreSQL stores the account through Prisma. My new account has no challenges because the app does not insert mock records.
 
-1:10 to 1:45. Today and details
+0:45 to 1:25. Flow 2: Sign in and explain JWT authentication
 
-Actions: Show the daily challenge. Select Open challenge and scroll through its details and practice steps. Go back, then open Challenges.
-
-Voice:
-Today shows one saved challenge for the current local date. I read its restrictions, kit pieces, tempo and suggested time. I open the challenge for its description and practice steps. Completion is self-reported after practice. The daily assignment stays the same unless I delete it. A later date selects a different exercise when more than one is available. I return to the challenge list.
-
-1:45 to 2:20. Search and filters
-
-Actions: Search for tom. Select Fills and To try. Open a result, then go back. Search for zzzz to show no results. Select Clear search and filters.
+Actions: Log out. Try an invalid email or short password, then a validly formatted incorrect password. Sign in with account A's correct credentials. Show the successful login request and public user response if using an HTTP client, without displaying the actual token.
 
 Voice:
-I open Challenges and search for tom. I choose Fills and To try, so the results match the search and both filters. Search includes descriptions, restrictions, difficulty and kit pieces. I open a matching result, then return to the list. I enter a search with no matches. Clear search and filters resets the choices and restores the full list.
+I log out and test Sign in. Invalid fields show validation errors, and an incorrect password produces a login error. My correct credentials return a public user and a signed JWT. Protected API requests send that token in the Authorization header. The server verifies it and checks that the user still exists. The app stores the token for session restoration and keeps the signed-in account in Context.
 
-2:20 to 3:05. Add a challenge
+1:25 to 2:15. Flow 3: Add a challenge with frontend and backend validation
 
-Actions: Select Add. Try Save challenge before filling the required fields. Then use the sample text below. Choose Fill, Beginner, kick, rack tom and floor tom. Remove snare from the selection. Use 85 BPM, 10 minutes and 4/4. Select Save challenge.
-
-Voice:
-I select Add and try saving before the required fields are complete. The form shows validation errors. I enter Two-tom practice as the title and describe a one-bar fill. I choose kick, rack tom and floor tom, then add a restriction requiring an eighth-note rest. I set the tempo to eighty-five beats per minute, practice time to ten minutes and time signature to four-four. Saving valid values adds the exercise and opens its details.
-
-3:05 to 3:50. Edit and progress
-
-Actions: Select Edit challenge. Change the title to Two-tom practice at 90 BPM and the tempo to 90. Save changes. Start another edit, change the title, then Cancel. Mark the saved challenge complete and view Progress. Open it again, select Mark unfinished, then mark it complete again.
+Actions: Open Challenges and select Add. Try Save challenge with missing fields. Fill the sample exercise, choosing Fill, Beginner, kick, rack tom and floor tom. Remove snare. Use 85 BPM, 10 minutes and 4/4. Save. In the API client, also send a validly authenticated POST with bpm set to 0 and show its 400 field error.
 
 Voice:
-I open Edit challenge and change the title and tempo to ninety beats per minute. Save changes updates the existing exercise. I start another edit, type an unsaved title and select Cancel. The saved title remains. I mark the exercise complete and open My progress. This page shows completed exercises, their count, suggested practice minutes and the number of custom challenges. I test Mark unfinished, then mark the exercise complete again.
+I try saving an incomplete form, then enter a two-tom practice exercise. Zod validates the frontend fields. The backend validates the JSON again, so sending an invalid tempo directly over HTTP still returns a field error. The valid POST creates my challenge in PostgreSQL and returns the saved row. The server takes its owner from the JWT account. The submitted form cannot choose another owner. Context adds the returned row to my collection.
 
-3:50 to 4:25. Reload and delete
+2:15 to 2:55. Flow 4: Read the collection and one record, then search
 
-Actions: Reload the web page, or fully reload the project in Expo Go. Sign in again. Open Challenges and select My challenges. Check the edited exercise. Open Delete challenge and Cancel first. Open the confirmation again, confirm Delete challenge, then check Progress.
-
-Voice:
-I reload and sign in again. My challenge still appears with its edited title, tempo and completion record. AsyncStorage keeps practice data between sessions, while login state resets on reload. I open Delete challenge and select Cancel to keep the exercise. I open the confirmation again and confirm deletion. The challenge and its completion record disappear, and My progress updates.
-
-4:25 to 5:00. Logout and sources
-
-Actions: Select Log out and show Welcome. On the web, try browser Back and opening /today while signed out. For a phone recording, show the entry screen after logout and check any available back navigation. Finish on Welcome.
+Actions: Show the collection GET and the selected-record GET in the network panel or HTTP client. Open the new challenge and read its details. Return to Challenges, search for tom, choose Fills and To try, then try zzzz. Clear the search and filters.
 
 Voice:
-I log out. The app returns to Welcome and protects the main screens. I used four course ZIPs as references for hooks, props, navigation, forms and storage. I received AI assistance with the code, interface, tests and documentation, as described in the README. Version one point one point one uses Expo SDK fifty-eight. This demonstration shows the web version at phone width.
+The collection request returns only my account's challenges. Opening a card makes a separate GET request for that record ID. The details screen waits for the response and can retry a failed request. Search and filters work over the collection in Context. I combine a search term with type and status, then test a search with no matches. Clearing the filters restores my list.
+
+2:55 to 3:35. Flow 5: Edit a saved record and cancel an unsaved edit
+
+Actions: Open Edit challenge. Change the title to Two-tom practice at 90 BPM and tempo to 90. Save changes and show the PUT response. Check the details and list. Start a second edit, type Unsaved title, then Cancel and confirm the saved title remains.
+
+Voice:
+The editor loads the selected record from the API. I change its title and tempo, then send the full valid update with PUT. The API updates only a record owned by my account. Context uses the returned row, so the list and details show the same saved values. I start another edit and cancel it. The draft stays separate from the saved collection, and Cancel leaves the saved record unchanged.
+
+3:35 to 4:10. Flow 6: Completion, daily assignment and progress
+
+Actions: Select I finished this, show the completion PATCH, and open My progress. Check the count and suggested minutes. Use Mark unfinished, then complete it again. Open Today and show the saved daily assignment.
+
+Voice:
+I mark the challenge complete. The completion endpoint records a server timestamp, and Context updates My progress. Suggested minutes are the sum of the exercises' durations; the app does not measure my playing. Mark unfinished clears the timestamp. Today requests a saved assignment for my local date. The database allows one assignment per account and date, linked to one of that account's challenges.
+
+4:10 to 4:45. Flow 7: Restore the session and verify persistence
+
+Actions: Stop the backend terminal process and start it again with npm run api:start. Reload the web page or Expo project while the token is still valid. Show the restored account and the edited, completed challenge. Then log out and check protected screens. On the web, try Back or a direct /today link.
+
+Voice:
+I stop the backend and start it again, then reload the app. It checks the stored token and restores my account. My edited challenge and completion record remain in PostgreSQL. Native SecureStore holds the token, while the web app uses sessionStorage. Logging out clears the client's token, user and collection. Protected routes return me to the entry screens.
+
+4:45 to 5:55. Flow 8: Account B and ownership checks over HTTP
+
+Actions: Register account B, show its empty collection, and add a separate B exercise. For a web recording, open /challenge/CHALLENGE_ID_A while B is signed in and show the not-found screen. Run the four requests from docs/API.md using TOKEN_B and the valid UUID from flow 3: GET, full valid PUT, completion PATCH and DELETE. A phone recording uses a separate computer-screen section for these HTTP checks. Show four 404 CHALLENGE_NOT_FOUND responses, then show TOKEN_A still reads the unchanged record. Show 401 for a missing/invalid token and 400 for a submitted ownerId field.
+
+Voice:
+I create account B and add its own exercise. B's list contains its own record, while A's exercise stays private. I try opening A's record ID from B's account. The API returns not found. I repeat the check over HTTP for reading, editing, completion and deletion. All four requests return 404, and A still reads the unchanged record. The server combines the verified user's ID with the record ID in its database queries. A missing or invalid token returns 401. An extra owner field is rejected by server validation.
+
+5:55 to 6:50. Flow 9: Delete, inspect the database relationships and explain the code
+
+Actions: Log out B and sign back in as A. Open A's challenge, select Delete challenge, then Cancel. Confirm a second deletion and show the empty collection after reload. Open docs/DATABASE_DIAGRAM.svg and backend/prisma/schema.prisma. Briefly point to src/context/AppContext.jsx and the API/validation files. Finish on the account or entry screen.
+
+Voice:
+I return to account A. Cancel keeps my challenge, while confirmed deletion removes it and its completion record. The account remains empty after reload. In the schema, one user owns many challenges. Daily assignments reference both the challenge ID and the same owner's ID, so an assignment cannot connect another user's challenge. Prisma supplies the query client and migrations. Zod checks submitted data, JWT identifies the account, and Context shares successful API results across screens. I used the course examples and received AI assistance with the code, interface, tests and documentation, as described in the README.
 
 SAMPLE FORM TEXT - NOT SPOKEN
 
@@ -77,5 +84,25 @@ Create a one-bar fill using rack tom, floor tom and kick. Play it after three ba
 Restrictions:
 Use only rack tom, floor tom and kick. Leave at least one eighth-note rest. Do not use snare or cymbals.
 
-Edit title:
+Type: Fill
+Difficulty: Beginner
+Kit pieces: kick, rack tom, floor tom
+Tempo: 85 BPM
+Practice time: 10 minutes
+Time signature: 4/4
+
+Edited title:
 Two-tom practice at 90 BPM
+
+Edited tempo:
+90 BPM
+
+CHECKS TO COMPLETE BEFORE SUBMISSION - NOT SPOKEN
+
+- All nine flows above are shown using the working backend and database.
+- Validation, unsuccessful requests, loading, empty and no-results states are readable.
+- The two account tokens and A's record UUID are correct for the ownership checks.
+- A valid foreign UUID returns 404; a malformed UUID instead returns a validation error.
+- The recording accurately names the platform used and retains the AI-use statement.
+- Passwords, signing secrets, database credentials and actual access tokens are not included in shared materials.
+- The MP4, screenshots, README and repository describe the same submitted version.

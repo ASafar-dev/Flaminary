@@ -1,6 +1,6 @@
 # Source credits
 
-Updated November 23, 2026, for version 1.1.1.
+Updated December 15, 2026, for version 2.0.0.
 
 ## Supplied course ZIPs
 
@@ -21,12 +21,12 @@ The original MIT notice naming 650 Industries/Expo remains in [LICENSE](../LICEN
 
 The app retains the course's JavaScript/JSX, state hooks, callback props, array operations, reusable components, Expo Router, Zod, and AsyncStorage patterns. A small shared Context supplies state across screens. The [code guide](CODE_GUIDE.md) lists the files and patterns.
 
-AI-assisted additions include challenge data, daily assignments, editing, completion tracking, protected navigation, validated storage, save-error handling, tests, and release materials. Version 1.1.1 uses a plain light layout with blue and cool grey colors and a single-save busy flag. It is adapted code, not an unchanged copy of code from another author.
+AI-assisted additions include the challenge workflow, daily assignments, editing, completion tracking, protected navigation, tests and release materials. Project 2 adds the Express API, PostgreSQL/Prisma schema and migration, bcrypt/JWT authentication, ownership checks and API-backed Context state. It removes the mock login and local challenge storage controller. Version 2.0.0 keeps the blue and cool grey interface. This is adapted and newly written code.
 
 The logo and app icon use simple shapes drawn for Flaminary. Retained Expo/course assets keep their original notices. Installed icons come from [React Native Vector Icons](https://github.com/oblador/react-native-vector-icons).
 
-Main dependency sources are [Expo](https://github.com/expo/expo), [React Native](https://github.com/facebook/react-native), [AsyncStorage](https://github.com/react-native-async-storage/async-storage), and [Zod](https://github.com/colinhacks/zod). Check each installed package's license notice for its terms.
+Main dependency sources are [Expo](https://github.com/expo/expo), [React Native](https://github.com/facebook/react-native), [Zod](https://github.com/colinhacks/zod), [Express](https://github.com/expressjs/express), [Prisma](https://github.com/prisma/prisma), [bcrypt](https://github.com/kelektiv/node.bcrypt.js), [jsonwebtoken](https://github.com/auth0/node-jsonwebtoken), and [node-postgres](https://github.com/brianc/node-postgres). PostgreSQL runs locally through the official Docker image or an existing PostgreSQL installation. Check each installed package's license notice for its terms.
 
 ## AI-use statement
 
-I am the AI assistant used for this project. I inspected the ZIPs, adapted and wrote application code, revised the layout and logo, wrote tests and documentation, ran checks, and prepared release files and synthetic narration. The student supplied the requirements and course material. These tasks do not establish independent student authorship or instructor approval. The student should review the code and disclose the assistance under the course policy.
+I am the AI assistant used for this project. I inspected the ZIPs, adapted and wrote mobile/backend code, schema and migration, authentication and ownership checks, tests, documentation and diagrams, ran checks, and prepared screenshots and release files. Earlier Project 1 releases included synthetic narration. The student records the Project 2 demonstration. The student supplied the requirements and course material and should review the code and disclose this assistance under the course policy.

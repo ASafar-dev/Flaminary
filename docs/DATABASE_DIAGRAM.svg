@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="790" viewBox="0 0 1120 790" role="img" aria-labelledby="title description">
+  <title id="title">Flaminary database relationships</title>
+  <desc id="description">One user owns many private challenges and many daily assignments. Each daily assignment references one challenge through a composite foreign key that includes the same user ID.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #243448; }
+    .title { font-size: 27px; font-weight: 600; }
+    .subtitle { font-size: 15px; fill: #5D6C80; }
+    .table { fill: #FFFFFF; stroke: #D6DEE8; stroke-width: 1.5; }
+    .header { fill: #315AA8; }
+    .name { font-size: 22px; font-weight: 600; fill: #FFFFFF; }
+    .field { font-family: Consolas, monospace; font-size: 14px; }
+    .type { font-family: Consolas, monospace; font-size: 13px; fill: #5D6C80; }
+    .note { font-size: 13px; fill: #5D6C80; }
+    .relation { fill: none; stroke: #315AA8; stroke-width: 2; }
+    .count { font-size: 15px; font-weight: 600; fill: #315AA8; }
+    .key { font-family: Consolas, monospace; font-size: 13px; fill: #315AA8; }
+  </style>
+  <rect width="1120" height="790" fill="#F3F5F8" />
+  <text class="title" x="50" y="47">Flaminary database</text>
+  <text class="subtitle" x="50" y="77">PostgreSQL tables and Prisma relations. 1 means one row; 0..N means zero or more rows.</text>
+
+  <rect class="table" x="50" y="120" width="300" height="285" rx="10" />
+  <path class="header" d="M60 120 H340 Q350 120 350 130 V172 H50 V130 Q50 120 60 120 Z" />
+  <text class="name" x="72" y="154">User</text>
+  <text class="field" x="72" y="200">id [PK]</text><text class="type" x="230" y="200">UUID</text>
+  <text class="field" x="72" y="228">name</text><text class="type" x="230" y="228">VARCHAR(80)</text>
+  <text class="field" x="72" y="256">email [UQ]</text><text class="type" x="230" y="256">VARCHAR(254)</text>
+  <text class="field" x="72" y="284">passwordHash</text><text class="type" x="230" y="284">VARCHAR(60)</text>
+  <text class="field" x="72" y="312">createdAt</text><text class="type" x="210" y="312">TIMESTAMPTZ(3)</text>
+  <line x1="70" y1="336" x2="330" y2="336" stroke="#D6DEE8" />
+  <text class="note" x="72" y="360">The API normalizes email to lowercase.</text>
+  <text class="note" x="72" y="381">Password hashes are not returned.</text>
+
+  <rect class="table" x="530" y="120" width="540" height="445" rx="10" />
+  <path class="header" d="M540 120 H1060 Q1070 120 1070 130 V172 H530 V130 Q530 120 540 120 Z" />
+  <text class="name" x="552" y="154">Challenge</text>
+  <text class="field" x="552" y="190">id [PK]</text><text class="type" x="795" y="190">UUID</text>
+  <text class="field" x="552" y="214">ownerId [FK]</text><text class="type" x="795" y="214">UUID</text>
+  <text class="field" x="552" y="238">title</text><text class="type" x="795" y="238">VARCHAR(70)</text>
+  <text class="field" x="552" y="262">description</text><text class="type" x="795" y="262">VARCHAR(600)</text>
+  <text class="field" x="552" y="286">category</text><text class="type" x="795" y="286">ChallengeCategory enum</text>
+  <text class="field" x="552" y="310">difficulty</text><text class="type" x="795" y="310">ChallengeDifficulty enum</text>
+  <text class="field" x="552" y="334">kitPieces</text><text class="type" x="795" y="334">TEXT[]</text>
+  <text class="field" x="552" y="358">restrictions</text><text class="type" x="795" y="358">VARCHAR(300)</text>
+  <text class="field" x="552" y="382">bpm</text><text class="type" x="795" y="382">INTEGER, 40 to 240</text>
+  <text class="field" x="552" y="406">timeSignature</text><text class="type" x="795" y="406">VARCHAR(3)</text>
+  <text class="field" x="552" y="430">minutes</text><text class="type" x="795" y="430">INTEGER, 5 to 45</text>
+  <text class="field" x="552" y="454">createdAt</text><text class="type" x="795" y="454">TIMESTAMPTZ(3)</text>
+  <text class="field" x="552" y="478">completedAt</text><text class="type" x="795" y="478">TIMESTAMPTZ(3), nullable</text>
+  <text class="field" x="552" y="502">isCustom</text><text class="type" x="795" y="502">BOOLEAN, default true</text>
+  <line x1="550" y1="519" x2="1050" y2="519" stroke="#D6DEE8" />
+  <text class="key" x="552" y="543">UQ(id, ownerId); index(ownerId, createdAt)</text>
+
+  <rect class="table" x="50" y="500" width="430" height="215" rx="10" />
+  <path class="header" d="M60 500 H470 Q480 500 480 510 V552 H50 V510 Q50 500 60 500 Z" />
+  <text class="name" x="72" y="534">DailyAssignment</text>
+  <text class="field" x="72" y="584">userId [PK, FK]</text><text class="type" x="330" y="584">UUID</text>
+  <text class="field" x="72" y="612">date [PK]</text><text class="type" x="330" y="612">VARCHAR(10)</text>
+  <text class="field" x="72" y="640">challengeId [FK]</text><text class="type" x="330" y="640">UUID</text>
+  <line x1="70" y1="657" x2="460" y2="657" stroke="#D6DEE8" />
+  <text class="key" x="72" y="680">PK(userId, date)</text>
+  <text class="note" x="72" y="701">One assignment per account and calendar date.</text>
+
+  <path class="relation" d="M350 200 H440 V214 H530" />
+  <text class="count" x="367" y="188">1</text>
+  <text class="count" x="481" y="202">0..N</text>
+  <text class="key" x="365" y="246">ownerId to User.id</text>
+
+  <path class="relation" d="M200 405 V500" />
+  <text class="count" x="211" y="428">1</text>
+  <text class="count" x="211" y="488">0..N</text>
+  <text class="key" x="220" y="459">userId to User.id</text>
+
+  <path class="relation" d="M480 640 H1094 V334 H1070" />
+  <text class="count" x="495" y="628">0..N</text>
+  <text class="count" x="1078" y="322">1</text>
+  <text class="key" x="558" y="676">(challengeId, userId) to Challenge(id, ownerId)</text>
+  <text class="note" x="558" y="700">The assigned challenge must belong to the same user.</text>
+
+  <text class="note" x="50" y="752">PK: primary key. FK: foreign key. UQ: unique key. All three foreign-key relations use ON DELETE CASCADE.</text>
+</svg>

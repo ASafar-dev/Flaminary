@@ -1,40 +1,39 @@
-# Submission checklist
+# Project 2 submission checklist
 
-## App review
+## Source and configuration
 
-- Sign in with valid mock credentials and check errors for invalid input.
-- Check logout, direct protected URLs, and Back navigation.
-- Open the daily challenge and search/filter Challenges.
-- Add and edit an exercise; check field errors and Cancel.
-- Test delete cancellation and confirmed deletion.
-- Mark complete/unfinished and check My progress counts.
-- Restart and confirm saved data remains.
-- Delete every exercise, restart, and confirm the list stays empty.
-- Check loading, retry, save failure, no matches, and missing item feedback.
-- Review scrolling, text, keyboard behaviour, and controls on the submission device.
+- Frontend and backend are in the same accessible repository, with clear links to each in the README.
+- Submission tag `v2.0.0` identifies the final commit. The release record supplies its full SHA and checksums.
+- Source ZIP matches that committed tree and includes both package files and lock files, Expo assets/configuration, Express source, Prisma schema/migration and environment templates.
+- Installed dependencies, `.expo`, actual `.env` files, `.git`, generated Prisma Client and local videos are excluded.
+- Actual passwords, database URLs with credentials and signing secrets remain in ignored local configuration.
+- Grant the assessor access if the repository remains private.
 
-## iPhone setup and testing
+## Running the project
 
-- Update Expo Go from the App Store for SDK 58.
-- Use the same Wi-Fi for the computer and iPhone.
-- Sign in to Expo CLI and Expo Go with the same Expo account.
-- Run `npm ci` and `npx expo start --clear --go`.
-- Scan the current terminal QR code with iPhone Camera. Remove an old Recent project entry if it opens the previous version.
-- Record physical device test results separately from web tests and JavaScript exports.
+- Follow README instructions from a fresh extraction.
+- Configure PostgreSQL and a separate JWT secret, generate Prisma Client, and apply the migration.
+- Start the API and check `/api/health`.
+- Configure the frontend API address for the chosen device or emulator, including `/api`.
+- Record the actual platform and Expo environment used for runtime testing.
 
-## Submission files
+## Application review
 
-- Obtain proposal approval and confirm the instructor's AI-use policy. Approval is not recorded here.
-- Keep licenses, credits, and the honest AI-use statement.
-- Grant the instructor access to the private repository.
-- Verify signatures on new commits.
-- Export the source ZIP from tag v1.1.1 and record the full SHA and checksum in the adjacent release record.
-- Include code, required assets, Expo configuration, package.json, and package-lock.json.
-- Exclude node_modules, .expo, generated builds, .git, and local machine files.
-- Compare the ZIP with the committed tree and test a fresh extraction.
-- Include the screen flow and screenshots of the updated app.
-- Record an approximately five-minute MP4 from the final version using your own voice. Identify the tested platform. This update provides screenshots and a narration guide; the student records the demo.
+- Register account A, including an invalid attempt, and confirm the new account starts empty.
+- Show incorrect and successful login.
+- Create, list, view, edit, cancel an edit and delete challenges through the app.
+- Combine search and filters, including a search with no results.
+- Mark completion/unfinished and check Today and My progress.
+- Restart the app and backend, then verify edited records, completion and daily selection remain.
+- Delete every challenge and confirm the empty list remains empty after restarting.
+- Show loading, invalid input, API failure/retry and useful success feedback.
+- Log out and check protected routes.
+- Register account B, create B's record, and confirm account data stays separate.
+- Send a request as B for A's record and show the rejected update and unchanged original data.
 
-## Recording outline
+## Supporting files and video
 
-Welcome and purpose; invalid/valid Sign in; Today and details; Challenges search/filters; Add form validation; Edit, completion, and My progress; reload and delete confirmation; logout, source references, AI disclosure, and testing limits.
+- Include current main-screen screenshots, screen flow, database relationship diagram and endpoint list.
+- Review the AI-use statement and explain the implementation in your own words.
+- Record your own MP4 using [DEMO_SCRIPT.txt](DEMO_SCRIPT.txt) as a guide. No generated recording is supplied for Project 2.
+- Briefly explain a Prisma relationship, route validation, JWT verification, ownership checks and Context state sharing.

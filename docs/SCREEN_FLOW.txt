@@ -1,55 +1,87 @@
-FLAMINARY SCREEN FLOW
+FLAMINARY PROJECT 2 SCREEN FLOW
 
-Welcome (1) /  [My drum practice]
+App starts
     |
-    | Start practising
+    | Restore a stored JWT, if present
     v
-Sign in (2) /login
-    |-- invalid input / wrong credentials --> show errors
-    |
-    | valid mock credentials
-    v
+GET /api/auth/me
+    | valid token/user                     | no token, expired or invalid session
+    v                                      v
+Load my collection + Today             Welcome (1) /
+    |                                  |            |
+    |                              Sign in       Create account
+    |                                  |            |
+    |                                  v            v
+    |                              Sign in (2)   Register (3)
+    |                              /login        /register
+    |                                  |            |
+    |                              POST login    POST register
+    |                                  |            |
+    |                              Valid account | New private account
+    |                                  |            | with no challenges
+    +----------------------------------+------------+
+                                       |
+                                       | Save returned JWT and user in Context
+                                       v
 +------------------------------------------------------------------+
-| Tabs                                                             |
-| Today (3) <-----> Challenges (4) <-----> Progress (5)                |
+| Signed-in tabs                                                    |
+| Today (4) <-----> Challenges (5) <-----> My progress (6)             |
 | /today           /explore             /progress                    |
-| Today's          Challenges          My progress                   |
-| challenge                                                        |
+| Saved daily      Private collection   My account + completed items  |
+| assignment       Search / filters     Counts + Log out              |
 +------------------------------------------------------------------+
     |                    |                    |
     +--------------------+--------------------+
                          |
-                         | Open a challenge
+                         | Select a challenge
                          v
-                 Challenge details (6)
+                 Challenge details (7)
                  /challenge/[id]
-                    |             |
-             Mark complete       Edit challenge
-             / unfinished         |
-                    |             v
-             Update Progress   Add/Edit challenge (7)
-                               /editor?id=...
-                                      |
-                                Save changes
-                                      |
-                                Back to details
+                 GET /api/challenges/:id
+                    |              |
+           I finished this /       Edit challenge
+           Mark unfinished         |
+                    |              v
+                 PATCH       Add/Edit challenge (8)
+                             /editor or /editor?id=...
+                             Edit first GETs its record
+                                   |
+                          Zod validates the form
+                                   |
+                           POST new / PUT existing
+                                   |
+                          Server validates + saves
+                                   |
+                        Returned row updates Context
+                                   |
+                           Open its current details
 
-Challenges -- Add --> Add challenge /editor
-Add -- Save challenge --> its details
-Invalid Save --> field errors; retain entered values
+Challenges / empty Today -- Add --> blank Add challenge form
 Editor -- Cancel / Back --> previous screen without saving
-Details -- Back --> previous tab
-Details -- Delete challenge --> confirmation
-Confirmation -- Cancel --> keep item
-Confirmation -- Delete --> remove item and completion record
-My progress -- Log out --> entry screens; protect main routes
+Details -- Back --> originating tab
+Details -- Delete challenge --> confirmation modal
+Confirmation -- Cancel --> retain record
+Confirmation -- Delete --> authenticated DELETE, then originating list
+PATCH / POST / PUT / DELETE success --> update Context and reload Today
+My progress -- Log out --> clear token, user and collection --> Sign in
 
-Empty list --> Add a challenge
-No matches --> Clear search and filters
-Missing detail ID --> Open challenges
-Storage loading --> loading indicator
-Failed read --> retry screen; preserve saved data
-Failed save --> error; keep last saved list
+Validation and API states
+- Invalid registration, login or challenge input: show understandable field errors.
+- A rejected API request: show its error; keep entered form values for correction/retry.
+- Real authentication or record loading: show a loading indicator while waiting.
+- Collection failure: Try again / Refresh challenges reloads the server data.
+- Details or edit failure: Try again repeats GET /api/challenges/:id.
+- Missing or another account's valid challenge UUID: the server returns 404.
+- Empty account: Add a challenge. There are no implicit starter records.
+- Search/filter with no matches: Clear search and filters.
+- A saved write followed by a Today-refresh failure: say the write was saved and offer refresh.
 
-A reload requires the mock login again. Challenge and completion data remain
-in AsyncStorage. Expo account sign-in is separate from the app's mock login.
+Account boundaries
+- Registration and login return a real server-issued JWT; there is no mock login.
+- Native SecureStore holds the token. Web sessionStorage supports reload within a tab.
+- PostgreSQL holds users, challenges, completion dates and daily assignments.
+- A valid token is checked through /auth/me before restoring an account.
+- Closing a browser tab clears its session token. Records remain in PostgreSQL.
+- Logout or a 401 clears client account state. Protected routes block signed-out access.
+- All challenge endpoints enforce the JWT user's ownership on the server.
+- DailyAssignment also has a composite ownership foreign key in PostgreSQL.

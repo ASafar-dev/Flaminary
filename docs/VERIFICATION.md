@@ -1,36 +1,48 @@
-# Version 1.1.1 verification
+# Version 2.0.0 verification
 
-Prepared November 23, 2026. Development and command checks use Windows. Previous reports and releases remain in Git history. This update changes the palette to blue and cool grey across screens, controls, the logo, the app icon, and launch backgrounds.
+Prepared December 16, 2026. Checks ran on Windows with Node.js 24.20.0, Expo SDK 58, Express and real PostgreSQL 17. The browser runtime was Expo web at phone width. Earlier Project 1 reports remain in Git history.
 
-## Checks for this update
-
-| Check | Status | Scope |
+| Check | Status | Evidence and scope |
 | --- | --- | --- |
-| Data/storage tests | Passed: 15 tests | `npm test` |
+| Frontend unit tests | Passed: 8 tests | `npm test`; form validation, API headers, errors and response handling |
+| Backend tests | Passed: 21 tests | 16 real PostgreSQL/HTTP integration tests plus 5 validation/config unit tests |
 | Lint | Passed | `npm run lint` |
-| JavaScript parsing/modules | Passed | `npm run typecheck`; allowJs true, checkJs false |
+| Frontend JavaScript/module check | Passed | `npm run typecheck`; allowJs true, checkJs false |
+| Backend parsing and Prisma schema | Passed | 11 authored JavaScript files; Prisma generation/import and schema validation |
+| Frontend dependency audit | Passed: 0 vulnerabilities | `npm audit` |
+| Backend dependency audit | Passed: 0 vulnerabilities | `npm audit --prefix backend` |
 | Expo doctor | Passed: 20 of 20 | Dependency/configuration checks |
-| Expo dependency alignment | Passed | `npx expo install --check` |
-| Web production export | Passed | Web JavaScript bundle |
-| iOS production export | Passed | Native JavaScript bundle, not device execution |
-| Android production export | Passed | Native JavaScript bundle, not device execution |
-| Expo Go iOS manifest | Passed | SDK 58.0.0, runtime exposdk:58.0.0, app 1.1.1 |
-| Browser workflows | Passed: 10 workflows, zero page errors | [Results](ui-results.json), Chromium 159.0.8154.6 at 390 by 844 |
-| Archive/commit comparison | Recorded with the release | Tag v1.1.1, exact SHA and checksums in the adjacent release record |
-| GitHub signatures | Recorded with the release | Verification fields for the release history |
+| Dependency alignment | Passed | `npx expo install --check` |
+| Web production export | Passed | Production Expo JavaScript bundle |
+| iOS production export | Passed | Native JavaScript/Hermes bundle, not device execution |
+| Android production export | Passed | Native JavaScript/Hermes bundle, not device execution |
+| Expo Go iOS manifest | Passed | SDK 58.0.0, runtime exposdk:58.0.0, app 2.0.0 |
+| Browser workflows | Passed: 19 workflows | Chromium 159.0.8154.6, 390 by 844, zero page errors; [results](ui-results.json) |
+| Source ZIP and commit comparison | Recorded with release | Tag v2.0.0 and every committed file compared byte-for-byte |
+| Commit signatures | Recorded with release | Every published main-history commit checked through GitHub verification metadata |
 
-The tests cover form/stored-data validation, missing versus empty storage, daily assignment, failed saves, overlapping saves, and preservation of saved edits during built-in text updates. The busy flag allows one save at a time; there is no queued controller.
+## Real backend coverage
 
-## Device coverage
+The API tests use a separate local `flaminary_test` database and a random schema. They apply the committed SQL, exercise real Express requests and Prisma queries, then remove only their own schema. The app database is not reset or seeded by this harness.
 
-The project targets SDK 58 for the current Expo Go release. This update has not been verified on the student's physical iPhone. Expo doctor and iOS/Android JavaScript exports do not establish device runtime coverage. Record the device, operating system, Expo Go version, and tested actions after a physical test.
+Coverage includes registration, actual bcrypt hashes, public user fields, duplicate emails, incorrect credentials, valid/expired/forged/wrong-purpose tokens, deleted users, strict Zod body/query/ID validation, JSON and origin errors, CRUD, completion idempotency, daily assignments and generic unexpected-error responses.
 
-The JavaScript parsing check is not full static type checking.
+Two accounts receive private collections. B receives 404 for A's valid record ID through GET, PUT, completion PATCH and DELETE, while A's original record remains unchanged. The composite assignment foreign key prevents one user's assignment from referencing another user's challenge. Concurrent daily requests produce one assignment. Deleting assigned records clears their references, and deleting all records remains empty through fresh Prisma and HTTP processes.
 
-## Screenshots and recording
+## Browser coverage
 
-I captured the light interface during the browser checks. The main screens are [Welcome](screenshots/01-welcome.png), [Sign in](screenshots/02-login.png), [Today](screenshots/03-today.png), [Challenges](screenshots/04-explore.png), [Details](screenshots/05-details.png), [Editor](screenshots/06-editor.png), and [Progress](screenshots/07-progress.png). I also captured [no results](screenshots/08-no-results.png), [deletion confirmation](screenshots/09-delete-confirmation.png), and [an empty list](screenshots/10-empty-library.png).
+The 19 recorded workflows cover real registration and an initially empty account, invalid and successful login, create-form validation and failed requests, create/details/edit/cancel, completion/undo/progress, combined search/filters, stored-session reload, API process restart, two accounts, foreign detail/editor URLs, and unauthorized API requests.
 
-The student will record the demo with their own voice. The [narration guide](DEMO_SCRIPT.txt) provides an approximately five-minute sequence with actions and spoken text. No new video was produced for this palette update. The earlier v1.1.0 video shows its previous colors and is not the current demonstration.
+They also check late GET responses after edits/deletes, an old account's delayed response after switching accounts, delete cancellation and failure, empty collections after restart, signed expired JWTs, temporary server outages, offline retry/logout and protected URLs/Back navigation. The test API was restarted five times. No browser runtime errors occurred.
 
-The source ZIP and screenshot ZIP are separate [v1.1.1 release](https://github.com/ASafar-dev/Flaminary/releases/tag/v1.1.1) files.
+Screenshots include the eight main screens, no results, delete confirmation, an empty collection and request-failure feedback. Their source is the actual browser app connected to the local API.
+
+## Runtime limits and submission evidence
+
+Physical iPhone and Android runtime testing was not performed. Native exports and the Expo Go manifest verify packaging/configuration, not execution on a device. The student should identify the platform used in their own recording.
+
+JWT persistence uses native SecureStore and web sessionStorage. Main records, completion and assignments remain in PostgreSQL. A new account or an intentionally emptied account receives no automatic mock data.
+
+The source ZIP excludes installed dependencies, `.expo`, actual environment files, `.git`, generated Prisma Client files and local videos. It includes the frontend/backend source and locks, configuration templates, Prisma schema/migration, diagrams and screenshots. The adjacent release record contains the final full SHA, checksums, per-file comparisons, signature results and the fresh-extraction installation outcome.
+
+The student records the Project 2 video. The [recording guide](DEMO_SCRIPT.txt) covers all nine required flows and the brief code explanations. No new video is supplied with this release.

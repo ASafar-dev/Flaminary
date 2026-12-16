@@ -1,18 +1,128 @@
 {
-  "date": "2026-11-23",
+  "date": "2026-12-16",
+  "appVersion": "2.0.0",
+  "platform": "web",
   "browser": "159.0.8154.6",
   "viewport": "390x844",
   "checks": [
-    "Welcome, invalid login and incorrect credentials",
-    "Combined archive search and filters, plus no-results state",
-    "Create-form validation and failed save leave library unchanged",
-    "Editing updates details and keeps logical back navigation",
-    "Completion and undo update progress",
-    "Cold reload preserves additions, edits, completion and daily assignment",
-    "Delete cancellation and visible failure inside confirmation",
-    "Logout protects direct links and browser Back",
-    "All UI deletions and deliberately empty collection survive restart",
-    "Corrupt read fails safely without overwriting and retry recovers"
+    "Welcome and registration validation; real account A starts empty",
+    "Logout, invalid credentials, and real sign-in",
+    "Add validation, API failure feedback, and successful creation",
+    "Edit cancellation and saving update the current detail and list",
+    "Completion, undo, actual progress totals, and daily details",
+    "Combined search/type/status filters and no results reset",
+    "Reload restores a valid stored login and current private data",
+    "Owned API restart preserves edits, completion, and daily assignment",
+    "A late real detail GET does not overwrite a newer saved edit",
+    "A late real detail GET does not reinsert a deleted challenge",
+    "Second real account owns a separate collection",
+    "Foreign detail/editor URLs and all four API methods return 404",
+    "Logout and account switch reject an old account's delayed list response",
+    "Delete cancellation and API failure preserve the item; confirmed deletion removes it",
+    "Deleting every item through the UI stays empty after API restart and reload",
+    "A signed expired JWT clears client auth state with visible feedback",
+    "A temporary server outage retains the stored login for a later retry",
+    "Offline collection errors support retry and logout remains available",
+    "Signed-out direct URLs and browser Back do not reveal private screens"
   ],
-  "runtimeErrors": []
+  "details": [
+    {
+      "name": "Welcome and registration validation; real account A starts empty",
+      "status": "passed",
+      "durationMs": 3158
+    },
+    {
+      "name": "Logout, invalid credentials, and real sign-in",
+      "status": "passed",
+      "durationMs": 2583
+    },
+    {
+      "name": "Add validation, API failure feedback, and successful creation",
+      "status": "passed",
+      "durationMs": 2912
+    },
+    {
+      "name": "Edit cancellation and saving update the current detail and list",
+      "status": "passed",
+      "durationMs": 745
+    },
+    {
+      "name": "Completion, undo, actual progress totals, and daily details",
+      "status": "passed",
+      "durationMs": 1055
+    },
+    {
+      "name": "Combined search/type/status filters and no results reset",
+      "status": "passed",
+      "durationMs": 384
+    },
+    {
+      "name": "Reload restores a valid stored login and current private data",
+      "status": "passed",
+      "durationMs": 1041
+    },
+    {
+      "name": "Owned API restart preserves edits, completion, and daily assignment",
+      "status": "passed",
+      "durationMs": 2607
+    },
+    {
+      "name": "A late real detail GET does not overwrite a newer saved edit",
+      "status": "passed",
+      "durationMs": 2011
+    },
+    {
+      "name": "A late real detail GET does not reinsert a deleted challenge",
+      "status": "passed",
+      "durationMs": 1225
+    },
+    {
+      "name": "Second real account owns a separate collection",
+      "status": "passed",
+      "durationMs": 3450
+    },
+    {
+      "name": "Foreign detail/editor URLs and all four API methods return 404",
+      "status": "passed",
+      "durationMs": 2379
+    },
+    {
+      "name": "Logout and account switch reject an old account's delayed list response",
+      "status": "passed",
+      "durationMs": 3256
+    },
+    {
+      "name": "Delete cancellation and API failure preserve the item; confirmed deletion removes it",
+      "status": "passed",
+      "durationMs": 1604
+    },
+    {
+      "name": "Deleting every item through the UI stays empty after API restart and reload",
+      "status": "passed",
+      "durationMs": 3491
+    },
+    {
+      "name": "A signed expired JWT clears client auth state with visible feedback",
+      "status": "passed",
+      "durationMs": 2524
+    },
+    {
+      "name": "A temporary server outage retains the stored login for a later retry",
+      "status": "passed",
+      "durationMs": 2610
+    },
+    {
+      "name": "Offline collection errors support retry and logout remains available",
+      "status": "passed",
+      "durationMs": 4007
+    },
+    {
+      "name": "Signed-out direct URLs and browser Back do not reveal private screens",
+      "status": "passed",
+      "durationMs": 279
+    }
+  ],
+  "runtimeErrors": [],
+  "apiStarts": 5,
+  "accountsCreated": 2
 }
