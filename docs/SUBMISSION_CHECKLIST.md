@@ -3,7 +3,7 @@
 ## Source and configuration
 
 - Frontend and backend are in the same accessible repository, with clear links to each in the README.
-- Submission tag `v2.0.0` identifies the final commit. The release record supplies its full SHA and checksums.
+- Submission tag `v2.1.0` identifies the final commit. The release record supplies its full SHA and checksums.
 - Source ZIP matches that committed tree and includes both package files and lock files, Expo assets/configuration, Express source, Prisma schema/migration and environment templates.
 - Installed dependencies, `.expo`, actual `.env` files, `.git`, generated Prisma Client and local videos are excluded.
 - Actual passwords, database URLs with credentials and signing secrets remain in ignored local configuration.

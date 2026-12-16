@@ -1,13 +1,13 @@
 # Flaminary Project 2
 
-Flaminary is a drum practice app with private accounts and a PostgreSQL database. I create fill or groove exercises, choose kit restrictions, mark practice complete, and return to a saved daily assignment. Version 2.0.0 continues the blue Project 1 interface with an Express API, Prisma, bcrypt and JWT authentication.
+Flaminary is a drum practice app with private accounts and a PostgreSQL database. I create fill or groove exercises, choose kit restrictions, mark practice complete, and return to a saved daily assignment. Version 2.1.0 uses ivory backgrounds, copper controls and charcoal practice panels. Tempo, meter and kit restrictions are easier to scan, while the Express, Prisma, bcrypt and JWT workflow remains.
 
 ## Submitted version and source
 
-Submitted commit reference: **[v2.0.0](https://github.com/ASafar-dev/Flaminary/commit/v2.0.0)**, the submission tag. Resolve its full commit ID with `git rev-parse v2.0.0`. The [release record](https://github.com/ASafar-dev/Flaminary/releases/download/v2.0.0/Flaminary-v2.0.0-release.json) contains the full SHA and archive checksums. The source ZIP is exported from this exact tag and compared with every committed file.
+Submitted commit reference: **[v2.1.0](https://github.com/ASafar-dev/Flaminary/commit/v2.1.0)**, the submission tag. Resolve its full commit ID with `git rev-parse v2.1.0`. The [release record](https://github.com/ASafar-dev/Flaminary/releases/download/v2.1.0/Flaminary-v2.1.0-release.json) contains the full SHA and archive checksums. The source ZIP is exported from this exact tag and compared with every committed file.
 
-- [Frontend source](https://github.com/ASafar-dev/Flaminary/tree/v2.0.0): root package and `src/`.
-- [Backend source](https://github.com/ASafar-dev/Flaminary/tree/v2.0.0/backend): separate `backend/` package.
+- [Frontend source](https://github.com/ASafar-dev/Flaminary/tree/v2.1.0): root package and `src/`.
+- [Backend source](https://github.com/ASafar-dev/Flaminary/tree/v2.1.0/backend): separate `backend/` package.
 - [API methods, responses and permission checks](docs/API.md).
 - [Database relationship diagram and models](docs/DATABASE.md).
 - [Screen flow](docs/SCREEN_FLOW.txt).

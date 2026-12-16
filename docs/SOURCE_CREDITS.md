@@ -1,6 +1,6 @@
 # Source credits
 
-Updated December 15, 2026, for version 2.0.0.
+Updated December 16, 2026, for version 2.1.0.
 
 ## Supplied course ZIPs
 
@@ -19,9 +19,9 @@ The original MIT notice naming 650 Industries/Expo remains in [LICENSE](../LICEN
 
 ## Adaptations
 
-The app retains the course's JavaScript/JSX, state hooks, callback props, array operations, reusable components, Expo Router, Zod, and AsyncStorage patterns. A small shared Context supplies state across screens. The [code guide](CODE_GUIDE.md) lists the files and patterns.
+The app retains the course's JavaScript/JSX, state hooks, callback props, array operations, reusable components, Expo Router and Zod patterns. A small shared Context supplies state across screens. The [code guide](CODE_GUIDE.md) lists the files and patterns.
 
-AI-assisted additions include the challenge workflow, daily assignments, editing, completion tracking, protected navigation, tests and release materials. Project 2 adds the Express API, PostgreSQL/Prisma schema and migration, bcrypt/JWT authentication, ownership checks and API-backed Context state. It removes the mock login and local challenge storage controller. Version 2.0.0 keeps the blue and cool grey interface. This is adapted and newly written code.
+AI-assisted additions include the challenge workflow, daily assignments, editing, completion tracking, protected navigation, tests and release materials. Project 2 adds the Express API, PostgreSQL/Prisma schema and migration, bcrypt/JWT authentication, ownership checks and API-backed Context state. It removes the mock login and local challenge storage controller. Version 2.1.0 uses ivory backgrounds, copper controls and charcoal practice panels. This is adapted and newly written code.
 
 The logo and app icon use simple shapes drawn for Flaminary. Retained Expo/course assets keep their original notices. Installed icons come from [React Native Vector Icons](https://github.com/oblador/react-native-vector-icons).
 

@@ -1,6 +1,8 @@
-# Version 2.0.0 verification
+# Version 2.1.0 verification
 
 Prepared December 16, 2026. Checks ran on Windows with Node.js 24.20.0, Expo SDK 58, Express and real PostgreSQL 17. The browser runtime was Expo web at phone width. Earlier Project 1 reports remain in Git history.
+
+Version 2.1.0 updates the interface, logo and launch colors. It uses ivory backgrounds, copper controls and charcoal practice panels. Tempo, meter and practice time have separate values and units. Filters wrap, editor fields are grouped, and completion and record-management actions have distinct placement. Authentication and database behavior remain the same.
 
 | Check | Status | Evidence and scope |
 | --- | --- | --- |
@@ -16,9 +18,10 @@ Prepared December 16, 2026. Checks ran on Windows with Node.js 24.20.0, Expo SDK
 | Web production export | Passed | Production Expo JavaScript bundle |
 | iOS production export | Passed | Native JavaScript/Hermes bundle, not device execution |
 | Android production export | Passed | Native JavaScript/Hermes bundle, not device execution |
-| Expo Go iOS manifest | Passed | SDK 58.0.0, runtime exposdk:58.0.0, app 2.0.0 |
+| Expo Go iOS manifest | Passed | SDK 58.0.0, runtime exposdk:58.0.0, app 2.1.0 |
 | Browser workflows | Passed: 19 workflows | Chromium 159.0.8154.6, 390 by 844, zero page errors; [results](ui-results.json) |
-| Source ZIP and commit comparison | Recorded with release | Tag v2.0.0 and every committed file compared byte-for-byte |
+| Responsive visual review | Passed | 320, 350 and 390 pixel widths; [results](responsive-results.json), isolated browser fixtures |
+| Source ZIP and commit comparison | Recorded with release | Tag v2.1.0 and every committed file compared byte-for-byte |
 | Commit signatures | Recorded with release | Every published main-history commit checked through GitHub verification metadata |
 
 ## Real backend coverage
@@ -36,6 +39,10 @@ The 19 recorded workflows cover real registration and an initially empty account
 They also check late GET responses after edits/deletes, an old account's delayed response after switching accounts, delete cancellation and failure, empty collections after restart, signed expired JWTs, temporary server outages, offline retry/logout and protected URLs/Back navigation. The test API was restarted five times. No browser runtime errors occurred.
 
 Screenshots include the eight main screens, no results, delete confirmation, an empty collection and request-failure feedback. Their source is the actual browser app connected to the local API.
+
+The separate visual review inspected 27 screens and invalid form states with synthetic API fixtures. After correcting tab-label clipping and narrow detail units, it rechecked Today, Challenges, Progress and details at all three widths. Tab labels retain their full 16-pixel line height, tab targets are 57 pixels tall, and practice units fit on one line. No horizontal overflow or browser errors remained. This review made no API mutation requests or database writes. It does not replace the real API workflows above.
+
+The primary text/button color pair has a contrast ratio of 6.20:1. Muted body text on the background measures 5.33:1, and input outlines against the form surface measure 3.16:1. These are measured color pairs, not a claim of a complete accessibility audit.
 
 ## Runtime limits and submission evidence
 

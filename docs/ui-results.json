@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "appVersion": "2.0.0",
+  "appVersion": "2.1.0",
   "platform": "web",
   "browser": "159.0.8154.6",
   "viewport": "390x844",
@@ -29,97 +29,97 @@
     {
       "name": "Welcome and registration validation; real account A starts empty",
       "status": "passed",
-      "durationMs": 3158
+      "durationMs": 3547
     },
     {
       "name": "Logout, invalid credentials, and real sign-in",
       "status": "passed",
-      "durationMs": 2583
+      "durationMs": 2589
     },
     {
       "name": "Add validation, API failure feedback, and successful creation",
       "status": "passed",
-      "durationMs": 2912
+      "durationMs": 2955
     },
     {
       "name": "Edit cancellation and saving update the current detail and list",
       "status": "passed",
-      "durationMs": 745
+      "durationMs": 718
     },
     {
       "name": "Completion, undo, actual progress totals, and daily details",
       "status": "passed",
-      "durationMs": 1055
+      "durationMs": 965
     },
     {
       "name": "Combined search/type/status filters and no results reset",
       "status": "passed",
-      "durationMs": 384
+      "durationMs": 386
     },
     {
       "name": "Reload restores a valid stored login and current private data",
       "status": "passed",
-      "durationMs": 1041
+      "durationMs": 1067
     },
     {
       "name": "Owned API restart preserves edits, completion, and daily assignment",
       "status": "passed",
-      "durationMs": 2607
+      "durationMs": 3043
     },
     {
       "name": "A late real detail GET does not overwrite a newer saved edit",
       "status": "passed",
-      "durationMs": 2011
+      "durationMs": 1989
     },
     {
       "name": "A late real detail GET does not reinsert a deleted challenge",
       "status": "passed",
-      "durationMs": 1225
+      "durationMs": 1261
     },
     {
       "name": "Second real account owns a separate collection",
       "status": "passed",
-      "durationMs": 3450
+      "durationMs": 2460
     },
     {
       "name": "Foreign detail/editor URLs and all four API methods return 404",
       "status": "passed",
-      "durationMs": 2379
+      "durationMs": 3007
     },
     {
       "name": "Logout and account switch reject an old account's delayed list response",
       "status": "passed",
-      "durationMs": 3256
+      "durationMs": 3243
     },
     {
       "name": "Delete cancellation and API failure preserve the item; confirmed deletion removes it",
       "status": "passed",
-      "durationMs": 1604
+      "durationMs": 2151
     },
     {
       "name": "Deleting every item through the UI stays empty after API restart and reload",
       "status": "passed",
-      "durationMs": 3491
+      "durationMs": 3830
     },
     {
       "name": "A signed expired JWT clears client auth state with visible feedback",
       "status": "passed",
-      "durationMs": 2524
+      "durationMs": 1660
     },
     {
       "name": "A temporary server outage retains the stored login for a later retry",
       "status": "passed",
-      "durationMs": 2610
+      "durationMs": 3244
     },
     {
       "name": "Offline collection errors support retry and logout remains available",
       "status": "passed",
-      "durationMs": 4007
+      "durationMs": 3969
     },
     {
       "name": "Signed-out direct URLs and browser Back do not reveal private screens",
       "status": "passed",
-      "durationMs": 279
+      "durationMs": 257
     }
   ],
   "runtimeErrors": [],

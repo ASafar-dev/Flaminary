@@ -19,7 +19,8 @@ The app keeps the class examples' JavaScript/JSX, state hooks, props, array filt
 | `src/utils/session.js` | Native JWT storage in Expo SecureStore |
 | `src/utils/session.web.js` | Tab-scoped JWT storage for the web platform |
 | `src/utils/validation.js` | Frontend Zod form validation |
-| `src/constants/theme.js` | Shared blue, grey, text and feedback colors |
+| `src/constants/theme.js` | Shared ivory, copper, charcoal and feedback colors |
+| `src/components/BeatStrip.jsx` | Decorative meter marks for the practice interface |
 
 Screens keep input, filter and modal state locally. Context shares data needed across screens. A successful write updates the collection from the server response and refreshes the daily assignment. A rejected write keeps the previous saved state and displays an error. The API is the source of challenge IDs and completion timestamps.
 

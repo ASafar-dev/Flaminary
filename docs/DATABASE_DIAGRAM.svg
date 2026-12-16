@@ -2,20 +2,20 @@
   <title id="title">Flaminary database relationships</title>
   <desc id="description">One user owns many private challenges and many daily assignments. Each daily assignment references one challenge through a composite foreign key that includes the same user ID.</desc>
   <style>
-    text { font-family: Arial, sans-serif; fill: #243448; }
+    text { font-family: Arial, sans-serif; fill: #292521; }
     .title { font-size: 27px; font-weight: 600; }
-    .subtitle { font-size: 15px; fill: #5D6C80; }
-    .table { fill: #FFFFFF; stroke: #D6DEE8; stroke-width: 1.5; }
-    .header { fill: #315AA8; }
-    .name { font-size: 22px; font-weight: 600; fill: #FFFFFF; }
+    .subtitle { font-size: 15px; fill: #6D6259; }
+    .table { fill: #FFFEFC; stroke: #DED4CA; stroke-width: 1.5; }
+    .header { fill: #9F412C; }
+    .name { font-size: 22px; font-weight: 600; fill: #FFFAF5; }
     .field { font-family: Consolas, monospace; font-size: 14px; }
-    .type { font-family: Consolas, monospace; font-size: 13px; fill: #5D6C80; }
-    .note { font-size: 13px; fill: #5D6C80; }
-    .relation { fill: none; stroke: #315AA8; stroke-width: 2; }
-    .count { font-size: 15px; font-weight: 600; fill: #315AA8; }
-    .key { font-family: Consolas, monospace; font-size: 13px; fill: #315AA8; }
+    .type { font-family: Consolas, monospace; font-size: 13px; fill: #6D6259; }
+    .note { font-size: 13px; fill: #6D6259; }
+    .relation { fill: none; stroke: #9F412C; stroke-width: 2; }
+    .count { font-size: 15px; font-weight: 600; fill: #9F412C; }
+    .key { font-family: Consolas, monospace; font-size: 13px; fill: #9F412C; }
   </style>
-  <rect width="1120" height="790" fill="#F3F5F8" />
+  <rect width="1120" height="790" fill="#F7F2EC" />
   <text class="title" x="50" y="47">Flaminary database</text>
   <text class="subtitle" x="50" y="77">PostgreSQL tables and Prisma relations. 1 means one row; 0..N means zero or more rows.</text>
 
@@ -27,7 +27,7 @@
   <text class="field" x="72" y="256">email [UQ]</text><text class="type" x="230" y="256">VARCHAR(254)</text>
   <text class="field" x="72" y="284">passwordHash</text><text class="type" x="230" y="284">VARCHAR(60)</text>
   <text class="field" x="72" y="312">createdAt</text><text class="type" x="210" y="312">TIMESTAMPTZ(3)</text>
-  <line x1="70" y1="336" x2="330" y2="336" stroke="#D6DEE8" />
+  <line x1="70" y1="336" x2="330" y2="336" stroke="#DED4CA" />
   <text class="note" x="72" y="360">The API normalizes email to lowercase.</text>
   <text class="note" x="72" y="381">Password hashes are not returned.</text>
 
@@ -48,7 +48,7 @@
   <text class="field" x="552" y="454">createdAt</text><text class="type" x="795" y="454">TIMESTAMPTZ(3)</text>
   <text class="field" x="552" y="478">completedAt</text><text class="type" x="795" y="478">TIMESTAMPTZ(3), nullable</text>
   <text class="field" x="552" y="502">isCustom</text><text class="type" x="795" y="502">BOOLEAN, default true</text>
-  <line x1="550" y1="519" x2="1050" y2="519" stroke="#D6DEE8" />
+  <line x1="550" y1="519" x2="1050" y2="519" stroke="#DED4CA" />
   <text class="key" x="552" y="543">UQ(id, ownerId); index(ownerId, createdAt)</text>
 
   <rect class="table" x="50" y="500" width="430" height="215" rx="10" />
@@ -57,7 +57,7 @@
   <text class="field" x="72" y="584">userId [PK, FK]</text><text class="type" x="330" y="584">UUID</text>
   <text class="field" x="72" y="612">date [PK]</text><text class="type" x="330" y="612">VARCHAR(10)</text>
   <text class="field" x="72" y="640">challengeId [FK]</text><text class="type" x="330" y="640">UUID</text>
-  <line x1="70" y1="657" x2="460" y2="657" stroke="#D6DEE8" />
+  <line x1="70" y1="657" x2="460" y2="657" stroke="#DED4CA" />
   <text class="key" x="72" y="680">PK(userId, date)</text>
   <text class="note" x="72" y="701">One assignment per account and calendar date.</text>
 

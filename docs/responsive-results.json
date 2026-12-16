@@ -1,0 +1,191 @@
+{
+    "date": "2026-12-16",
+    "version": "2.1.0",
+    "review": "Responsive visual recheck after tab-label and detail-unit layout fixes",
+    "status": "passed",
+    "browser": "Chromium headless",
+    "deviceScaleFactor": 1,
+    "mockedAPI": true,
+    "clarification": "All API requests were fulfilled in the browser with synthetic account and challenge fixtures. This visual review is separate from real API integration and browser workflow tests.",
+    "databaseWrites": 0,
+    "mutationCalls": 0,
+    "runtimeErrors": 0,
+    "requestMethods": {
+        "GET": 39
+    },
+    "viewportChecks": [
+        {
+            "viewport": {
+                "width": 320,
+                "height": 844
+            },
+            "screens": [
+                "today",
+                "explore",
+                "progress",
+                "detail"
+            ],
+            "status": "passed",
+            "horizontalOverflow": false,
+            "tabLabels": [
+                "Today",
+                "Challenges",
+                "Progress"
+            ],
+            "tabLabelHeight": 16,
+            "tabTapTargets": [
+                {
+                    "label": "Today",
+                    "width": 90.65625,
+                    "height": 57
+                },
+                {
+                    "label": "Challenges",
+                    "width": 90.671875,
+                    "height": 57
+                },
+                {
+                    "label": "Progress",
+                    "width": 90.671875,
+                    "height": 57
+                }
+            ],
+            "practiceUnits": [
+                {
+                    "label": "BPM",
+                    "lineCount": 1,
+                    "height": 16,
+                    "width": 63.328125
+                },
+                {
+                    "label": "Meter",
+                    "lineCount": 1,
+                    "height": 16,
+                    "width": 63.34375
+                },
+                {
+                    "label": "Minutes",
+                    "lineCount": 1,
+                    "height": 16,
+                    "width": 63.328125
+                }
+            ]
+        },
+        {
+            "viewport": {
+                "width": 350,
+                "height": 844
+            },
+            "screens": [
+                "today",
+                "explore",
+                "progress",
+                "detail"
+            ],
+            "status": "passed",
+            "horizontalOverflow": false,
+            "tabLabels": [
+                "Today",
+                "Challenges",
+                "Progress"
+            ],
+            "tabLabelHeight": 16,
+            "tabTapTargets": [
+                {
+                    "label": "Today",
+                    "width": 100.65625,
+                    "height": 57
+                },
+                {
+                    "label": "Challenges",
+                    "width": 100.671875,
+                    "height": 57
+                },
+                {
+                    "label": "Progress",
+                    "width": 100.671875,
+                    "height": 57
+                }
+            ],
+            "practiceUnits": [
+                {
+                    "label": "BPM",
+                    "lineCount": 1,
+                    "height": 16,
+                    "width": 73.328125
+                },
+                {
+                    "label": "Meter",
+                    "lineCount": 1,
+                    "height": 16,
+                    "width": 73.34375
+                },
+                {
+                    "label": "Minutes",
+                    "lineCount": 1,
+                    "height": 16,
+                    "width": 73.328125
+                }
+            ]
+        },
+        {
+            "viewport": {
+                "width": 390,
+                "height": 844
+            },
+            "screens": [
+                "today",
+                "explore",
+                "progress",
+                "detail"
+            ],
+            "status": "passed",
+            "horizontalOverflow": false,
+            "tabLabels": [
+                "Today",
+                "Challenges",
+                "Progress"
+            ],
+            "tabLabelHeight": 16,
+            "tabTapTargets": [
+                {
+                    "label": "Today",
+                    "width": 114,
+                    "height": 57
+                },
+                {
+                    "label": "Challenges",
+                    "width": 114,
+                    "height": 57
+                },
+                {
+                    "label": "Progress",
+                    "width": 114,
+                    "height": 57
+                }
+            ],
+            "practiceUnits": [
+                {
+                    "label": "BPM",
+                    "lineCount": 1,
+                    "height": 16,
+                    "width": 86.65625
+                },
+                {
+                    "label": "Meter",
+                    "lineCount": 1,
+                    "height": 16,
+                    "width": 86.671875
+                },
+                {
+                    "label": "Minutes",
+                    "lineCount": 1,
+                    "height": 16,
+                    "width": 86.671875
+                }
+            ]
+        }
+    ],
+    "physicalDeviceTested": false,
+    "previewScreenshotsIncluded": false
+}

@@ -1,4 +1,4 @@
-FLAMINARY PROJECT 2: MY OWN-VOICE RECORDING GUIDE
+FLAMINARY PROJECT 2, VERSION 2.1.0: MY OWN-VOICE RECORDING GUIDE
 
 Record the working app, API and database with your own voice. Read only the Voice paragraphs. The Actions lines describe what to show. This is a plan for a new recording, with nine flows and about 6 minutes 50 seconds of material. The times are approximate. Aim for about 120 words per minute and pause for requests, typing and navigation.
 
