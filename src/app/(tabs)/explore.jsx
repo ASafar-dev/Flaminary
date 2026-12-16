@@ -1,3 +1,4 @@
+import { Ionicons } from "@react-native-vector-icons/ionicons";
 import { router } from "expo-router";
 import { useState } from "react";
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
@@ -14,8 +15,13 @@ import { useApp } from "../../context/AppContext.jsx";
 
 export default function ExploreScreen() {
     const {
-        challenges, isLoading, loadError, isSaving,
-        operationError, clearOperationError, retryLoad,
+        challenges,
+        isLoading,
+        loadError,
+        isSaving,
+        operationError,
+        clearOperationError,
+        retryLoad,
     } = useApp();
     const [search, setSearch] = useState("");
     const [category, setCategory] = useState("All");
@@ -37,8 +43,7 @@ export default function ExploreScreen() {
         const matchesStatus =
             status === "All" ||
             (status === "To try" && !challenge.completedAt) ||
-            (status === "Completed" && !!challenge.completedAt) ||
-            (status === "My challenges" && challenge.isCustom);
+            (status === "Completed" && !!challenge.completedAt);
         return matchesSearch && matchesCategory && matchesStatus;
     });
 
@@ -60,15 +65,35 @@ export default function ExploreScreen() {
                 <Text accessibilityRole="header" style={styles.heading}>
                     Challenges
                 </Text>
-                <View style={styles.addAction}>
-                    <AppButton text="Add" onPress={() => router.push("/editor")}
-                        disabled={isLoading || isSaving} />
+                <View style={styles.headingActions}>
+                    <Pressable
+                        accessibilityRole="button"
+                        accessibilityLabel="Refresh challenges"
+                        accessibilityState={{ disabled: isLoading || isSaving, busy: isLoading }}
+                        disabled={isLoading || isSaving}
+                        onPress={retryLoad}
+                        style={({ pressed }) => [
+                            styles.refreshAction,
+                            (isLoading || isSaving) && styles.disabled,
+                            pressed && styles.pressed,
+                        ]}
+                    >
+                        <Ionicons
+                            name="refresh-outline"
+                            size={21}
+                            color={colors.primary}
+                            accessible={false}
+                            importantForAccessibility="no"
+                        />
+                    </Pressable>
+                    <AppButton
+                        text="Add"
+                        icon="add-outline"
+                        onPress={() => router.push("/editor")}
+                        style={styles.addAction}
+                        disabled={isLoading || isSaving}
+                    />
                 </View>
-            </View>
-            <View style={styles.refreshAction}>
-                <AppButton text="Refresh challenges" variant="secondary"
-                    accessibilityLabel="Refresh challenges" onPress={retryLoad}
-                    disabled={isLoading || isSaving} />
             </View>
             {!!operationError && (
                 <FeedbackBanner
@@ -95,30 +120,31 @@ export default function ExploreScreen() {
                         autoCapitalize="none"
                         autoCorrect={false}
                     />
-                    <View style={styles.filterGroup}>
-                        <Text style={styles.label}>Type</Text>
-                        <FilterChips
-                            options={[
-                                { label: "All", value: "All" },
-                                { label: "Grooves", value: "Groove" },
-                                { label: "Fills", value: "Fill" },
-                            ]}
-                            selected={category}
-                            onChange={setCategory}
-                        />
-                    </View>
-                    <View style={styles.filterGroup}>
-                        <Text style={styles.label}>Status</Text>
-                        <FilterChips
-                            options={[
-                                { label: "All", value: "All" },
-                                "To try",
-                                "Completed",
-                                "My challenges",
-                            ]}
-                            selected={status}
-                            onChange={setStatus}
-                        />
+                    <View style={styles.filters}>
+                        <View style={styles.filterGroup}>
+                            <Text style={styles.label}>Type</Text>
+                            <FilterChips
+                                options={[
+                                    { label: "All", value: "All" },
+                                    { label: "Grooves", value: "Groove" },
+                                    { label: "Fills", value: "Fill" },
+                                ]}
+                                selected={category}
+                                onChange={setCategory}
+                                wrap
+                                style={styles.chips}
+                            />
+                        </View>
+                        <View style={styles.filterGroup}>
+                            <Text style={styles.label}>Status</Text>
+                            <FilterChips
+                                options={["All", "To try", "Completed"]}
+                                selected={status}
+                                onChange={setStatus}
+                                wrap
+                                style={styles.chips}
+                            />
+                        </View>
                     </View>
                     <View style={styles.resultsRow}>
                         <Text style={styles.resultCount}>
@@ -168,25 +194,46 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "space-between",
-        gap: 16,
+        gap: 12,
         marginBottom: 24,
     },
-    heading: { flex: 1, color: colors.text, fontSize: 26, fontWeight: "700" },
-    addAction: { width: 88 },
-    filterGroup: { marginTop: 8, marginBottom: 12 },
-    label: { color: colors.text, fontSize: 16, fontWeight: "600", marginBottom: 8 },
+    heading: {
+        flex: 1,
+        color: colors.text,
+        fontSize: 29,
+        lineHeight: 36,
+        letterSpacing: -0.8,
+        fontWeight: "700",
+    },
+    headingActions: { flexDirection: "row", alignItems: "center", gap: 8 },
+    addAction: { minHeight: 46, paddingHorizontal: 13, paddingVertical: 9 },
+    refreshAction: {
+        width: 44,
+        height: 46,
+        borderRadius: 12,
+        borderWidth: 1,
+        borderColor: colors.border,
+        backgroundColor: colors.surface,
+        alignItems: "center",
+        justifyContent: "center",
+    },
+    disabled: { opacity: 0.45 },
+    pressed: { backgroundColor: colors.surfaceRaised },
+    filters: { gap: 14, marginTop: 2, marginBottom: 12 },
+    filterGroup: { gap: 5 },
+    label: { color: colors.muted, fontSize: 13, lineHeight: 20, fontWeight: "600" },
+    chips: { marginBottom: 0 },
     resultsRow: {
         flexDirection: "row",
         alignItems: "center",
         justifyContent: "space-between",
         gap: 10,
-        marginTop: 8,
-        marginBottom: 16,
+        marginTop: 0,
+        marginBottom: 10,
     },
     resultCount: { color: colors.muted, fontSize: 14, flex: 1 },
     clearAction: { minHeight: 44, justifyContent: "center", paddingLeft: 8 },
     clearText: { color: colors.primary, fontSize: 14, fontWeight: "600" },
-    refreshAction: { marginBottom: 20 },
     loading: { alignItems: "center", gap: 16, paddingVertical: 36 },
     loadingText: { color: colors.muted, fontSize: 16 },
 });

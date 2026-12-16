@@ -19,7 +19,11 @@ export default function AppButton({
             ? colors.onPrimary
             : variant === "danger"
               ? colors.error
-              : colors.primary;
+              : variant === "ink"
+                ? colors.onInk
+                : variant === "ghost"
+                  ? colors.primary
+                  : colors.text;
     return (
         <Pressable
             onPress={onPress}
@@ -62,21 +66,23 @@ export default function AppButton({
 }
 const styles = StyleSheet.create({
     button: {
-        minHeight: 48,
-        paddingHorizontal: 16,
-        paddingVertical: 12,
+        minHeight: 52,
+        paddingHorizontal: 18,
+        paddingVertical: 13,
         borderRadius: radii.md,
         flexDirection: "row",
         justifyContent: "center",
         alignItems: "center",
-        gap: 8,
+        gap: 9,
         borderWidth: 1,
     },
     primary: { backgroundColor: colors.primary, borderColor: colors.primary },
     secondary: { backgroundColor: colors.surface, borderColor: colors.border },
+    inverse: { backgroundColor: colors.onInk, borderColor: colors.onInk },
+    ink: { backgroundColor: colors.ink, borderColor: colors.ink },
     ghost: { backgroundColor: "transparent", borderColor: "transparent" },
     danger: { backgroundColor: colors.errorSurface, borderColor: colors.errorBorder },
-    text: { fontSize: 16, fontWeight: "600", lineHeight: 23 },
-    disabled: { opacity: 0.5 },
-    pressed: { opacity: 0.75 },
+    text: { fontSize: 16, fontWeight: "600", lineHeight: 24, textAlign: "center", flexShrink: 1 },
+    disabled: { opacity: 0.48 },
+    pressed: { opacity: 0.84 },
 });

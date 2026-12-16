@@ -6,6 +6,7 @@ import AppButton from "../components/AppButton";
 import AppScreen from "../components/AppScreen";
 import AppTextInput from "../components/AppTextInput";
 import BackBar from "../components/BackBar";
+import Brand from "../components/Brand";
 import FeedbackBanner from "../components/FeedbackBanner";
 import { colors } from "../constants/theme";
 import { useApp } from "../context/AppContext";
@@ -56,37 +57,106 @@ export default function RegisterScreen() {
 
     return (
         <AppScreen>
-            <BackBar onBack={() => (router.canGoBack() ? router.back() : router.replace("/"))} />
-            <Text accessibilityRole="header" style={styles.heading}>Create account</Text>
-            <Text style={styles.description}>Save your own challenges and completion records.</Text>
+            <BackBar
+                onBack={() => (router.canGoBack() ? router.back() : router.replace("/"))}
+                right={<Brand compact />}
+            />
+            <Text style={styles.eyebrow}>Your practice account</Text>
+            <Text accessibilityRole="header" style={styles.heading}>
+                Create account
+            </Text>
+            <Text style={styles.description}>Keep your exercises and progress in one account.</Text>
             <View style={styles.form}>
-                <AppTextInput label="Name" value={name} onChangeText={(value) => changeField("name", value)}
-                    autoComplete="name" autoCapitalize="words" placeholder="Enter your name"
-                    editable={!isSubmitting} error={errors.name} />
-                <AppTextInput label="Email address" value={email} onChangeText={(value) => changeField("email", value)}
-                    autoComplete="email" autoCapitalize="none" autoCorrect={false}
-                    keyboardType="email-address" placeholder="Enter your email"
-                    editable={!isSubmitting} error={errors.email} />
-                <AppTextInput label="Password" value={password} onChangeText={(value) => changeField("password", value)}
-                    autoComplete="new-password" autoCapitalize="none" autoCorrect={false}
-                    secureTextEntry placeholder="Use at least 8 characters" editable={!isSubmitting}
-                    error={errors.password} onSubmitEditing={handleRegister} />
-                {!!error && <FeedbackBanner type="error" message={error} onDismiss={() => setError("")} />}
-                <AppButton text="Create account" onPress={handleRegister} loading={isSubmitting} />
+                <AppTextInput
+                    label="Name"
+                    value={name}
+                    onChangeText={(value) => changeField("name", value)}
+                    autoComplete="name"
+                    autoCapitalize="words"
+                    placeholder="Enter your name"
+                    editable={!isSubmitting}
+                    error={errors.name}
+                />
+                <AppTextInput
+                    label="Email address"
+                    value={email}
+                    onChangeText={(value) => changeField("email", value)}
+                    autoComplete="email"
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    keyboardType="email-address"
+                    placeholder="Enter your email"
+                    editable={!isSubmitting}
+                    error={errors.email}
+                />
+                <AppTextInput
+                    label="Password"
+                    value={password}
+                    onChangeText={(value) => changeField("password", value)}
+                    autoComplete="new-password"
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    secureTextEntry
+                    placeholder="Use at least 8 characters"
+                    editable={!isSubmitting}
+                    error={errors.password}
+                    onSubmitEditing={handleRegister}
+                />
+                {!!error && (
+                    <FeedbackBanner type="error" message={error} onDismiss={() => setError("")} />
+                )}
+                <AppButton
+                    text="Create account"
+                    icon="arrow-forward"
+                    onPress={handleRegister}
+                    loading={isSubmitting}
+                />
             </View>
             <View style={styles.accountLink}>
                 <Text style={styles.accountText}>Already have an account?</Text>
-                <AppButton text="Sign in" variant="secondary" disabled={isSubmitting}
-                    onPress={() => router.replace("/login")} />
+                <AppButton
+                    text="Sign in"
+                    variant="ghost"
+                    disabled={isSubmitting}
+                    onPress={() => router.replace("/login")}
+                />
             </View>
         </AppScreen>
     );
 }
 
 const styles = StyleSheet.create({
-    heading: { fontSize: 28, fontWeight: "600", color: colors.text, marginBottom: 12 },
+    eyebrow: {
+        color: colors.primary,
+        fontSize: 13,
+        fontWeight: "600",
+        marginTop: 20,
+        marginBottom: 10,
+    },
+    heading: {
+        fontSize: 32,
+        fontWeight: "700",
+        letterSpacing: -0.8,
+        lineHeight: 39,
+        color: colors.text,
+        marginBottom: 10,
+    },
     description: { fontSize: 16, lineHeight: 24, color: colors.muted, marginBottom: 24 },
-    form: { gap: 8 },
-    accountLink: { gap: 12, marginTop: 28 },
-    accountText: { fontSize: 16, color: colors.muted },
+    form: {
+        gap: 4,
+        padding: 20,
+        borderRadius: 18,
+        borderWidth: 1,
+        borderColor: colors.border,
+        backgroundColor: colors.surface,
+    },
+    accountLink: {
+        flexDirection: "row",
+        flexWrap: "wrap",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 2,
+        marginTop: 16,
+    },
+    accountText: { fontSize: 14, color: colors.muted },
 });

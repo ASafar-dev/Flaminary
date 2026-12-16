@@ -13,15 +13,18 @@ export default function PracticeTabs() {
                 headerShown: false,
                 sceneStyle: { backgroundColor: colors.background },
                 tabBarActiveTintColor: colors.primary,
+                tabBarActiveBackgroundColor: colors.primarySurface,
                 tabBarInactiveTintColor: colors.muted,
                 tabBarStyle: {
                     backgroundColor: colors.surface,
                     borderTopColor: colors.border,
-                    height: 60 + Math.max(insets.bottom, 10),
-                    paddingTop: 8,
+                    height: 64 + Math.max(insets.bottom, 10),
+                    paddingTop: 6,
+                    paddingHorizontal: 12,
                     paddingBottom: Math.max(insets.bottom, 10),
                 },
-                tabBarLabelStyle: { fontSize: 12, fontWeight: "500" },
+                tabBarItemStyle: { borderRadius: 12, marginHorizontal: 4 },
+                tabBarLabelStyle: { fontSize: 12, lineHeight: 16, fontWeight: "600", flexShrink: 0 },
             }}
         >
             <Tabs.Screen
@@ -33,7 +36,7 @@ export default function PracticeTabs() {
                         <Ionicons
                             accessible={false}
                             importantForAccessibility="no"
-                            name="sunny-outline"
+                            name="musical-notes-outline"
                             size={size}
                             color={color}
                         />

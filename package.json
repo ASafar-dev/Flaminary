@@ -1,7 +1,7 @@
 {
   "name": "flaminary",
   "main": "expo-router/entry",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "dependencies": {
     "@react-native-vector-icons/ionicons": "^13.1.4",
     "expo": "~58.1.3",

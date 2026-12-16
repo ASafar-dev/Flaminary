@@ -15,7 +15,7 @@ export default function AppScreen({
     const insets = useSafeAreaInsets();
     const contentStyles = [
         styles.content,
-        { paddingTop: 20 + (safeTop ? insets.top : 0), paddingBottom: 24 + insets.bottom },
+        { paddingTop: 24 + (safeTop ? insets.top : 0), paddingBottom: 32 + insets.bottom },
         centered && styles.centered,
         contentStyle,
     ];
@@ -48,9 +48,9 @@ const styles = StyleSheet.create({
     content: {
         flexGrow: 1,
         width: "100%",
-        maxWidth: 720,
+        maxWidth: 680,
         alignSelf: "center",
-        paddingHorizontal: 20,
+        paddingHorizontal: 24,
     },
     centered: { justifyContent: "center" },
 });
