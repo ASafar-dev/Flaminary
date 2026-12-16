@@ -14,9 +14,17 @@ export default function EmptyState({
     return (
         <View style={[styles.container, style]}>
             <View style={styles.icon}>
-                <Ionicons name={icon} size={27} color={colors.primary} />
+                <Ionicons
+                    name={icon}
+                    size={27}
+                    color={colors.primary}
+                    accessible={false}
+                    importantForAccessibility="no"
+                />
             </View>
-            <Text style={styles.title}>{title}</Text>
+            <Text accessibilityRole="header" style={styles.title}>
+                {title}
+            </Text>
             {message ? <Text style={styles.message}>{message}</Text> : null}
             {actionText && onAction ? (
                 <AppButton
@@ -32,8 +40,8 @@ export default function EmptyState({
 const styles = StyleSheet.create({
     container: {
         alignItems: "center",
-        paddingHorizontal: 20,
-        paddingVertical: 28,
+        paddingHorizontal: 24,
+        paddingVertical: 32,
         backgroundColor: colors.surface,
         borderWidth: 1,
         borderColor: colors.border,
@@ -41,21 +49,27 @@ const styles = StyleSheet.create({
         marginVertical: 8,
     },
     icon: {
-        width: 44,
-        height: 44,
-        borderRadius: 10,
+        width: 52,
+        height: 52,
+        borderRadius: radii.md,
         backgroundColor: colors.surfaceRaised,
         justifyContent: "center",
         alignItems: "center",
-        marginBottom: 14,
+        marginBottom: 18,
     },
-    title: { ...typography.heading, color: colors.text, textAlign: "center", fontSize: 22 },
+    title: {
+        ...typography.heading,
+        color: colors.text,
+        textAlign: "center",
+        fontSize: 22,
+        lineHeight: 29,
+    },
     message: {
         ...typography.body,
         color: colors.muted,
         textAlign: "center",
-        marginTop: 8,
-        maxWidth: 330,
+        marginTop: 10,
+        maxWidth: 360,
     },
-    action: { marginTop: 20, minWidth: 160 },
+    action: { marginTop: 24, minWidth: 160 },
 });

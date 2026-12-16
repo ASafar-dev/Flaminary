@@ -17,7 +17,7 @@ export default function AppTextInput({
         <View style={[styles.field, containerStyle]}>
             {label ? <Text style={styles.label}>{label}</Text> : null}
             <TextInput
-                placeholderTextColor={colors.subtle}
+                placeholderTextColor={colors.muted}
                 selectionColor={colors.primary}
                 underlineColorAndroid="transparent"
                 accessibilityLabel={label || props.accessibilityLabel || props.placeholder}
@@ -35,9 +35,9 @@ export default function AppTextInput({
                 style={[
                     styles.input,
                     multiline && styles.multiline,
+                    style,
                     focused && styles.focused,
                     error && styles.invalid,
-                    style,
                 ]}
             />
             {error ? (
@@ -50,12 +50,12 @@ export default function AppTextInput({
 }
 const styles = StyleSheet.create({
     field: { marginBottom: 16 },
-    label: { ...typography.label, color: colors.text, marginBottom: 8 },
+    label: { ...typography.label, color: colors.text, marginBottom: 9 },
     input: {
-        minHeight: 50,
+        minHeight: 54,
         backgroundColor: colors.surface,
         color: colors.text,
-        borderColor: colors.border,
+        borderColor: colors.inputBorder,
         borderWidth: 1,
         borderRadius: radii.md,
         paddingHorizontal: 14,
@@ -63,8 +63,19 @@ const styles = StyleSheet.create({
         fontSize: 16,
         lineHeight: 24,
     },
-    multiline: { minHeight: 112 },
-    focused: { borderColor: colors.primary },
-    invalid: { borderColor: colors.error },
-    error: { ...typography.small, color: colors.error, marginTop: 7 },
+    multiline: { minHeight: 124 },
+    focused: {
+        borderColor: colors.primary,
+        borderWidth: 2,
+        paddingHorizontal: 13,
+        paddingVertical: 11,
+    },
+    invalid: {
+        borderColor: colors.error,
+        backgroundColor: colors.errorSurface,
+        borderWidth: 2,
+        paddingHorizontal: 13,
+        paddingVertical: 11,
+    },
+    error: { ...typography.small, color: colors.error, marginTop: 8, marginLeft: 2 },
 });

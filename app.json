@@ -2,7 +2,7 @@
   "expo": {
     "name": "Flaminary",
     "slug": "flaminary",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/flaminary-icon.png",
     "scheme": "flaminary",
@@ -10,7 +10,7 @@
     "ios": {},
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#F3F5F8",
+        "backgroundColor": "#F7F2EC",
         "foregroundImage": "./assets/images/flaminary-icon.png"
       },
       "predictiveBackGestureEnabled": false
@@ -24,7 +24,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F3F5F8",
+          "backgroundColor": "#F7F2EC",
           "image": "./assets/images/flaminary-icon.png",
           "imageWidth": 96
         }

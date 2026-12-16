@@ -48,22 +48,29 @@ export default function FilterChips({
     );
 }
 const styles = StyleSheet.create({
-    scroll: { flexGrow: 0, marginBottom: 16 },
+    scroll: { flexGrow: 0, marginBottom: 20 },
     row: { flexDirection: "row", gap: 8, paddingVertical: 2 },
-    wrap: { flexWrap: "wrap", marginBottom: 16 },
+    wrap: { flexWrap: "wrap", marginBottom: 20 },
     chip: {
         minHeight: 44,
         paddingVertical: 10,
-        paddingHorizontal: 16,
+        paddingHorizontal: 12,
         borderWidth: 1,
         borderColor: colors.border,
         borderRadius: radii.md,
         backgroundColor: colors.surface,
         justifyContent: "center",
         alignItems: "center",
+        flexShrink: 0,
     },
-    selected: { backgroundColor: colors.primary, borderColor: colors.primary },
-    label: { fontSize: 15, fontWeight: "500", color: colors.muted },
+    selected: {
+        backgroundColor: colors.primary,
+        borderColor: colors.primary,
+        borderWidth: 2,
+        paddingHorizontal: 11,
+        paddingVertical: 9,
+    },
+    label: { fontSize: 14, fontWeight: "600", lineHeight: 20, color: colors.muted },
     selectedLabel: { color: colors.onPrimary },
-    pressed: { opacity: 0.75 },
+    pressed: { opacity: 0.82 },
 });

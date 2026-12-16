@@ -12,7 +12,13 @@ export default function BackBar({ onBack, title, right, style }) {
                 hitSlop={6}
                 style={({ pressed }) => [styles.back, pressed && styles.pressed]}
             >
-                <Ionicons name="arrow-back" size={20} color={colors.text} />
+                <Ionicons
+                    name="arrow-back"
+                    size={20}
+                    color={colors.primary}
+                    accessible={false}
+                    importantForAccessibility="no"
+                />
                 <Text style={styles.label}>Back</Text>
             </Pressable>
             {title ? (
@@ -27,10 +33,18 @@ export default function BackBar({ onBack, title, right, style }) {
     );
 }
 const styles = StyleSheet.create({
-    row: { flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 16 },
-    back: { flexDirection: "row", alignItems: "center", gap: 7, minHeight: 44, paddingRight: 10 },
-    label: { color: colors.text, fontSize: 16, fontWeight: "500" },
-    title: { flex: 1, color: colors.muted, fontSize: 14, textAlign: "right" },
+    row: { flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 20 },
+    back: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 7,
+        minHeight: 44,
+        paddingHorizontal: 10,
+        marginLeft: -10,
+        borderRadius: 12,
+    },
+    label: { color: colors.primary, fontSize: 15, fontWeight: "600", lineHeight: 22 },
+    title: { flex: 1, color: colors.muted, fontSize: 13, lineHeight: 20, textAlign: "right" },
     spacer: { flex: 1 },
-    pressed: { opacity: 0.6 },
+    pressed: { backgroundColor: colors.surfaceRaised },
 });

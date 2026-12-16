@@ -143,14 +143,20 @@ function ChallengeEditorForm({ challengeId, editing }) {
             setSubmitError(saved.error || "I could not save this challenge. Try again.");
         }
     }
-    if (isBootstrapping || !signedIn || (editing && challengeId && loadState.status === "loading")) {
+    if (
+        isBootstrapping ||
+        !signedIn ||
+        (editing && challengeId && loadState.status === "loading")
+    ) {
         return (
             <AppScreen>
                 <BackBar onBack={goBack} />
                 <View style={styles.loading}>
                     <ActivityIndicator color={colors.primary} />
                     <Text accessibilityLiveRegion="polite" style={styles.loadingText}>
-                        {isBootstrapping || !signedIn ? "Checking my account..." : "Loading challenge..."}
+                        {isBootstrapping || !signedIn
+                            ? "Checking my account..."
+                            : "Loading challenge..."}
                     </Text>
                 </View>
             </AppScreen>
@@ -197,102 +203,153 @@ function ChallengeEditorForm({ challengeId, editing }) {
                 <FeedbackBanner message="Check the highlighted fields." type="error" />
             )}
             <View style={styles.form}>
-                <FieldLabel text="Title" hint="3–70 characters" />
-                <AppTextInput
-                    accessibilityLabel="Title"
-                    value={values.title}
-                    onChangeText={(value) => setField("title", value)}
-                    placeholder="Two-tom fill"
-                    maxLength={90}
-                    error={errors.title}
-                />
-                <FieldLabel text="Description" hint="20–600 characters" />
-                <AppTextInput
-                    accessibilityLabel="Description"
-                    value={values.description}
-                    onChangeText={(value) => setField("description", value)}
-                    placeholder="Describe the exercise."
-                    multiline
-                    numberOfLines={4}
-                    style={styles.multiline}
-                    error={errors.description}
-                />
-                <FieldLabel text="Type" />
-                <FilterChips
-                    options={CHALLENGE_CATEGORIES}
-                    selected={values.category}
-                    onChange={(value) => setField("category", value)}
-                />
-                <FieldError error={errors.category} />
-                <FieldLabel text="Difficulty" />
-                <FilterChips
-                    options={DIFFICULTIES}
-                    selected={values.difficulty}
-                    onChange={(value) => setField("difficulty", value)}
-                />
-                <FieldError error={errors.difficulty} />
-                <FieldLabel text="Kit pieces" hint="Choose at least one" />
-                <View style={styles.kitOptions}>
-                    {KIT_PIECES.map((piece) => {
-                        const selected = values.kitPieces.includes(piece.id);
-                        return (
-                            <Pressable
-                                key={piece.id}
-                                accessibilityRole="checkbox"
-                                accessibilityLabel={piece.label}
-                                accessibilityState={{ checked: selected }}
-                                onPress={() => toggleKit(piece.id)}
-                                style={[styles.kitOption, selected && styles.kitSelected]}
-                            >
-                                <Text style={[styles.kitText, selected && styles.kitTextSelected]}>
-                                    {selected ? "✓ " : ""}
-                                    {piece.label}
-                                </Text>
-                            </Pressable>
-                        );
-                    })}
-                </View>
-                <FieldError error={errors.kitPieces} />
-                <FieldLabel text="Restrictions" hint="10–300 characters" />
-                <AppTextInput
-                    accessibilityLabel="Restrictions"
-                    value={values.restrictions}
-                    onChangeText={(value) => setField("restrictions", value)}
-                    placeholder="Use only rack tom, floor tom, and kick."
-                    multiline
-                    numberOfLines={3}
-                    style={styles.multiline}
-                    error={errors.restrictions}
-                />
-                <View style={styles.numbers}>
-                    <View style={styles.numberField}>
-                        <FieldLabel text="Tempo" hint="40–240 BPM" />
+                <View style={styles.section}>
+                    <Text style={styles.sectionTitle}>Exercise</Text>
+                    <View style={styles.field}>
+                        <FieldLabel text="Title" hint="3–70 characters" />
                         <AppTextInput
-                            accessibilityLabel="Tempo"
-                            keyboardType="numeric"
-                            value={values.bpm}
-                            onChangeText={(value) => setField("bpm", value)}
-                            error={errors.bpm}
+                            accessibilityLabel="Title"
+                            value={values.title}
+                            onChangeText={(value) => setField("title", value)}
+                            placeholder="Two-tom fill"
+                            maxLength={90}
+                            containerStyle={styles.inputField}
+                            error={errors.title}
                         />
                     </View>
-                    <View style={styles.numberField}>
-                        <FieldLabel text="Practice time" hint="5–45 minutes" />
+                    <View style={styles.field}>
+                        <FieldLabel text="Description" hint="20–600 characters" />
                         <AppTextInput
-                            accessibilityLabel="Practice time"
-                            keyboardType="numeric"
-                            value={values.minutes}
-                            onChangeText={(value) => setField("minutes", value)}
-                            error={errors.minutes}
+                            accessibilityLabel="Description"
+                            value={values.description}
+                            onChangeText={(value) => setField("description", value)}
+                            placeholder="Describe the exercise."
+                            multiline
+                            numberOfLines={4}
+                            style={styles.multiline}
+                            containerStyle={styles.inputField}
+                            error={errors.description}
+                        />
+                    </View>
+                    <View style={styles.field}>
+                        <FieldLabel text="Type" />
+                        <FilterChips
+                            options={CHALLENGE_CATEGORIES}
+                            selected={values.category}
+                            onChange={(value) => setField("category", value)}
+                            wrap
+                            style={styles.chips}
+                        />
+                        <FieldError error={errors.category} />
+                    </View>
+                    <View style={styles.field}>
+                        <FieldLabel text="Difficulty" />
+                        <FilterChips
+                            options={DIFFICULTIES}
+                            selected={values.difficulty}
+                            onChange={(value) => setField("difficulty", value)}
+                            wrap
+                            style={styles.chips}
+                        />
+                        <FieldError error={errors.difficulty} />
+                    </View>
+                </View>
+                <View style={styles.section}>
+                    <View style={styles.field}>
+                        <FieldLabel text="Kit pieces" hint="Choose at least one" />
+                        <View style={styles.kitOptions}>
+                            {KIT_PIECES.map((piece) => {
+                                const selected = values.kitPieces.includes(piece.id);
+                                return (
+                                    <Pressable
+                                        key={piece.id}
+                                        accessibilityRole="checkbox"
+                                        accessibilityLabel={piece.label}
+                                        accessibilityState={{ checked: selected }}
+                                        onPress={() => toggleKit(piece.id)}
+                                        style={({ pressed }) => [
+                                            styles.kitOption,
+                                            selected && styles.kitSelected,
+                                            pressed && styles.kitPressed,
+                                        ]}
+                                    >
+                                        <View
+                                            style={[
+                                                styles.checkBox,
+                                                selected && styles.checkBoxSelected,
+                                            ]}
+                                        >
+                                            {selected && <Text style={styles.checkMark}>✓</Text>}
+                                        </View>
+                                        <Text
+                                            style={[
+                                                styles.kitText,
+                                                selected && styles.kitTextSelected,
+                                            ]}
+                                        >
+                                            {piece.label}
+                                        </Text>
+                                    </Pressable>
+                                );
+                            })}
+                        </View>
+                        <FieldError error={errors.kitPieces} />
+                    </View>
+                    <View style={styles.field}>
+                        <FieldLabel text="Restrictions" hint="10–300 characters" />
+                        <AppTextInput
+                            accessibilityLabel="Restrictions"
+                            value={values.restrictions}
+                            onChangeText={(value) => setField("restrictions", value)}
+                            placeholder="Use only rack tom, floor tom, and kick."
+                            multiline
+                            numberOfLines={3}
+                            style={styles.multiline}
+                            containerStyle={styles.inputField}
+                            error={errors.restrictions}
                         />
                     </View>
                 </View>
-                <FieldLabel text="Time signature" />
-                <FilterChips
-                    options={TIME_SIGNATURES}
-                    selected={values.timeSignature}
-                    onChange={(value) => setField("timeSignature", value)}
-                />
-                <FieldError error={errors.timeSignature} />
+                <View style={styles.section}>
+                    <Text style={styles.sectionTitle}>Practice settings</Text>
+                    <View style={styles.numbers}>
+                        <View style={styles.numberField}>
+                            <FieldLabel text="Tempo" hint="40–240 BPM" stacked />
+                            <AppTextInput
+                                accessibilityLabel="Tempo"
+                                keyboardType="numeric"
+                                value={values.bpm}
+                                onChangeText={(value) => setField("bpm", value)}
+                                style={styles.numberInput}
+                                containerStyle={styles.inputField}
+                                error={errors.bpm}
+                            />
+                        </View>
+                        <View style={styles.numberField}>
+                            <FieldLabel text="Practice time" hint="5–45 minutes" stacked />
+                            <AppTextInput
+                                accessibilityLabel="Practice time"
+                                keyboardType="numeric"
+                                value={values.minutes}
+                                onChangeText={(value) => setField("minutes", value)}
+                                style={styles.numberInput}
+                                containerStyle={styles.inputField}
+                                error={errors.minutes}
+                            />
+                        </View>
+                    </View>
+                    <View style={styles.field}>
+                        <FieldLabel text="Time signature" />
+                        <FilterChips
+                            options={TIME_SIGNATURES}
+                            selected={values.timeSignature}
+                            onChange={(value) => setField("timeSignature", value)}
+                            wrap
+                            style={styles.chips}
+                        />
+                        <FieldError error={errors.timeSignature} />
+                    </View>
+                </View>
                 {!!(submitError || operationError) && (
                     <FeedbackBanner
                         message={submitError || operationError}
@@ -306,18 +363,24 @@ function ChallengeEditorForm({ challengeId, editing }) {
                 <View style={styles.actions}>
                     <AppButton
                         text={editing ? "Save changes" : "Save challenge"}
+                        icon="checkmark-outline"
                         onPress={handleSave}
                         loading={isSaving}
                     />
-                    <AppButton text="Cancel" variant="ghost" onPress={goBack} disabled={isSaving} />
+                    <AppButton
+                        text="Cancel"
+                        variant="secondary"
+                        onPress={goBack}
+                        disabled={isSaving}
+                    />
                 </View>
             </View>
         </AppScreen>
     );
 }
-function FieldLabel({ text, hint }) {
+function FieldLabel({ text, hint, stacked = false }) {
     return (
-        <View style={styles.labelRow}>
+        <View style={[styles.labelRow, stacked && styles.labelStack]}>
             <Text style={styles.label}>{text}</Text>
             {!!hint && <Text style={styles.hint}>{hint}</Text>}
         </View>
@@ -334,40 +397,69 @@ const styles = StyleSheet.create({
     loading: { alignItems: "center", paddingVertical: 40, gap: 12 },
     loadingText: { fontSize: 16, lineHeight: 24, color: colors.muted },
     heading: {
-        fontSize: 26,
-        lineHeight: 33,
+        fontSize: 30,
+        lineHeight: 38,
         fontWeight: "600",
         color: colors.text,
         marginBottom: 10,
     },
-    description: { fontSize: 16, lineHeight: 24, color: colors.muted, marginBottom: 20 },
-    form: { gap: 8 },
+    description: { fontSize: 16, lineHeight: 24, color: colors.muted, marginBottom: 24 },
+    form: { gap: 18 },
+    section: {
+        backgroundColor: colors.surface,
+        borderColor: colors.border,
+        borderWidth: 1,
+        borderRadius: 12,
+        padding: 18,
+        gap: 22,
+    },
+    sectionTitle: { fontSize: 18, lineHeight: 25, fontWeight: "600", color: colors.text },
+    field: { gap: 8 },
+    inputField: { marginBottom: 0 },
+    chips: { marginBottom: 0 },
     labelRow: {
         flexDirection: "row",
         flexWrap: "wrap",
-        gap: 6,
+        gap: 4,
         alignItems: "baseline",
         justifyContent: "space-between",
-        marginTop: 10,
     },
-    label: { fontSize: 15, fontWeight: "600", color: colors.text },
-    hint: { fontSize: 12, color: colors.muted },
-    multiline: { minHeight: 100, textAlignVertical: "top", lineHeight: 23 },
-    kitOptions: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginBottom: 10 },
+    labelStack: { flexDirection: "column", alignItems: "flex-start", gap: 2 },
+    label: { fontSize: 15, lineHeight: 22, fontWeight: "600", color: colors.text },
+    hint: { fontSize: 12, lineHeight: 18, color: colors.muted },
+    multiline: { minHeight: 112, textAlignVertical: "top", lineHeight: 24 },
+    kitOptions: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 4 },
     kitOption: {
-        minHeight: 44,
-        paddingHorizontal: 13,
+        minHeight: 48,
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 8,
+        paddingHorizontal: 12,
         paddingVertical: 12,
         borderRadius: 8,
         borderWidth: 1,
         borderColor: colors.border,
         backgroundColor: colors.surface,
     },
-    kitSelected: { backgroundColor: colors.surfaceRaised, borderColor: colors.primary },
-    kitText: { fontSize: 14, color: colors.text },
+    kitSelected: { backgroundColor: colors.primarySurface, borderColor: colors.primary },
+    kitPressed: { opacity: 0.7 },
+    checkBox: {
+        width: 17,
+        height: 17,
+        borderWidth: 1,
+        borderColor: colors.border,
+        borderRadius: 4,
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: colors.surface,
+    },
+    checkBoxSelected: { backgroundColor: colors.primary, borderColor: colors.primary },
+    checkMark: { color: colors.onPrimary, fontSize: 12, lineHeight: 15, fontWeight: "600" },
+    kitText: { fontSize: 14, lineHeight: 21, color: colors.text },
     kitTextSelected: { color: colors.primary, fontWeight: "600" },
-    numbers: { flexDirection: "row", gap: 16 },
-    numberField: { flex: 1, gap: 8 },
-    error: { fontSize: 13, lineHeight: 19, color: colors.error },
-    actions: { marginTop: 20, gap: 10 },
+    numbers: { flexDirection: "row", gap: 14 },
+    numberField: { flex: 1, gap: 8, minWidth: 0 },
+    numberInput: { fontSize: 20, fontWeight: "500" },
+    error: { fontSize: 13, lineHeight: 20, color: colors.error },
+    actions: { paddingTop: 6, gap: 10 },
 });

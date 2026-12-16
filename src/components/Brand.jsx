@@ -1,7 +1,10 @@
 import { StyleSheet, Text, View } from "react-native";
 import { colors } from "../constants/theme";
 
-export default function Brand({ compact = false, style }) {
+export default function Brand({ compact = false, inverse = false, tone, style }) {
+    const light = inverse || tone === "inverse";
+    const markColor = light ? colors.beat : colors.primary;
+    const headColor = light ? colors.ink : colors.surface;
     return (
         <View
             accessibilityLabel="Flaminary"
@@ -12,19 +15,29 @@ export default function Brand({ compact = false, style }) {
                 importantForAccessibility="no-hide-descendants"
                 style={styles.mark}
             >
-                <View style={styles.drumBody} />
-                <View style={styles.drumHead} />
-                <View style={[styles.lug, styles.leftLug]} />
-                <View style={[styles.lug, styles.rightLug]} />
-                <View style={styles.stickOne} />
-                <View style={styles.stickTwo} />
+                <View style={[styles.drumBody, { backgroundColor: markColor }]} />
+                <View
+                    style={[
+                        styles.drumHead,
+                        { backgroundColor: headColor, borderColor: markColor },
+                    ]}
+                />
+                <View style={[styles.lug, styles.leftLug, { backgroundColor: headColor }]} />
+                <View style={[styles.lug, styles.rightLug, { backgroundColor: headColor }]} />
+                <View style={[styles.stickOne, { backgroundColor: markColor }]} />
+                <View style={[styles.stickTwo, { backgroundColor: markColor }]} />
             </View>
-            <Text style={styles.name}>Flaminary</Text>
+            <Text
+                numberOfLines={1}
+                style={[styles.name, compact && styles.compactName, light && styles.inverseName]}
+            >
+                Flaminary
+            </Text>
         </View>
     );
 }
 const styles = StyleSheet.create({
-    brand: { flexDirection: "row", alignItems: "center", gap: 10 },
+    brand: { flexDirection: "row", alignItems: "center", gap: 11 },
     compact: { gap: 8 },
     mark: { width: 40, height: 40 },
     drumBody: {
@@ -70,5 +83,14 @@ const styles = StyleSheet.create({
         backgroundColor: colors.primary,
         transform: [{ rotate: "25deg" }],
     },
-    name: { fontSize: 22, fontWeight: "600", color: colors.text, lineHeight: 29 },
+    name: {
+        fontSize: 24,
+        fontWeight: "700",
+        color: colors.ink,
+        lineHeight: 31,
+        letterSpacing: -0.7,
+        flexShrink: 1,
+    },
+    compactName: { fontSize: 21, lineHeight: 28, letterSpacing: -0.5 },
+    inverseName: { color: colors.onInk },
 });
